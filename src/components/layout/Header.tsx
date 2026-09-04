@@ -58,14 +58,16 @@ export function Header() {
       <div className="shell flex h-16 items-center gap-9">
         <Link href="/" className="flex min-h-[44px] items-center gap-[11px] no-underline">
           <span
-            className="grid h-[29px] w-[29px] place-items-center rounded-md bg-fg
-                       font-display text-[15px] font-bold tracking-[-0.04em] text-white shadow-e1"
+            className="grid h-[29px] min-w-[72px] place-items-center rounded-md bg-fg px-2
+                       font-display text-[13px] font-bold tracking-[-0.04em] text-white shadow-e1"
           >
             {site.logo}
           </span>
-          <span className="font-mono text-[11px] font-medium uppercase tracking-caps text-muted">
-            {site.role}
-          </span>
+          {site.role && (
+            <span className="font-mono text-[11px] font-medium uppercase tracking-caps text-muted">
+              {site.role}
+            </span>
+          )}
         </Link>
 
         <nav className="ml-auto hidden items-center gap-1 lg:flex" aria-label="主导航">

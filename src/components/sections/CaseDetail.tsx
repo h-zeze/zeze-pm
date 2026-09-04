@@ -48,8 +48,15 @@ export function CaseDetail({ data }: { data: CaseStudy }) {
   };
 
   return (
-    <article className="shell max-w-shell pb-28 pt-12 lg:pb-16">
-      {/* 移动端底部悬浮栏 */}
+    <article className="shell max-w-shell pb-16 pt-12 lg:pb-16">
+      {/* 移动端返回按钮 */}
+      <Link
+        href="/#cases"
+        className="mb-6 inline-flex min-h-[44px] items-center gap-2 rounded-sm text-sm font-medium text-muted no-underline transition-colors hover:text-fg lg:hidden"
+      >
+        <ArrowLeft className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+        返回案例列表
+      </Link>
       <nav className="case-tabbar" aria-label="案例章节">
         <button onClick={() => go('summary')} className={active === 'summary' ? 'on' : ''} aria-label="概览">00</button>
         {data.blocks.map((b) => (

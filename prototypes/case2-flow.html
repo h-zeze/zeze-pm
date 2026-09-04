@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>医疗签署流程</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;background:#F5F7FA;padding:24px;color:#333}
+.canvas{width:900px;margin:0 auto;background:#fff;border-radius:8px;padding:32px 40px;box-shadow:0 2px 16px rgba(0,0,0,.06)}
+h1{text-align:center;font-size:20px;color:#1A1A1A;margin-bottom:4px;font-weight:600}
+.subtitle{text-align:center;font-size:12px;color:#8C8C8C;margin-bottom:24px}
+
+/* 流程主图 */
+.flow{display:flex;flex-direction:column;gap:0}
+.step{display:flex;align-items:flex-start;position:relative}
+.step-left{width:80px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;padding-top:4px}
+.step-num{width:24px;height:24px;border-radius:50%;background:#1A5C9E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;margin-bottom:3px}
+.step-name{font-size:11px;font-weight:600;color:#1A3F6E;line-height:1.2}
+.step-line{width:2px;background:#D0E3F5;flex:1;margin-top:4px;min-height:12px;margin-left:11px}
+
+.step-right{flex:1;padding:0 0 14px 12px;border-bottom:1px dashed #E8E8E8}
+.step:last-child .step-right{border-bottom:none}
+.step:last-child .step-line{display:none}
+
+.modules{display:flex;gap:8px;flex-wrap:wrap}
+.module{flex:1;min-width:160px;padding:10px 12px;background:#FAFBFE;border:1px solid #E8F0FB;border-radius:6px;position:relative}
+.module::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;border-radius:6px 0 0 6px}
+.module.m-core::before{background:#1A5C9E}
+.module.m-support::before{background:#4A9FE8}
+.module-title{font-size:11px;font-weight:600;color:#1A3F6E;margin-bottom:2px}
+.module-desc{font-size:10px;color:#8C8C8C;line-height:1.3}
+.module-sub{font-size:9px;color:#B0B0B0;margin-top:2px;font-family:'SF Mono','Consolas',monospace}
+
+/* 场景标签 */
+.scenes{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.scene{display:flex;align-items:center;gap:4px;padding:3px 8px;background:#E8F0FB;border-radius:3px;font-size:9px;color:#1A5C9E}
+.scene .dot{width:3px;height:3px;background:#1A5C9E;border-radius:50%}
+</style>
+</head>
+<body>
+<div class="canvas">
+<h1>医疗签署流程</h1>
+<p class="subtitle">HIS 发起→生成流程→患者签署→存证闭环</p>
+
+<div class="flow">
+  <!-- 阶段1 -->
+  <div class="step">
+    <div class="step-left">
+      <div class="step-num">1</div>
+      <div class="step-name">HIS 发起</div>
+      <div class="step-line"></div>
+    </div>
+    <div class="step-right">
+      <div class="modules">
+        <div class="module m-core">
+          <div class="module-title">签署任务发起</div>
+          <div class="module-desc">医生在 HIS 系统发起签署任务</div>
+          <div class="module-sub">知情同意书/手术同意书</div>
+        </div>
+        <div class="module m-support">
+          <div class="module-title">模板配置</div>
+          <div class="module-desc">预设签署模板与流程</div>
+          <div class="module-sub">科室/病种</div>
+        </div>
+      </div>
+      <div class="scenes">
+        <span class="scene"><span class="dot"></span>知情同意书</span>
+        <span class="scene"><span class="dot"></span>手术同意书</span>
+        <span class="scene"><span class="dot"></span>特殊治疗同意书</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 阶段2 -->
+  <div class="step">
+    <div class="step-left">
+      <div class="step-num">2</div>
+      <div class="step-name">生成流程</div>
+      <div class="step-line"></div>
+    </div>
+    <div class="step-right">
+      <div class="modules">
+        <div class="module m-core">
+          <div class="module-title">流程引擎</div>
+          <div class="module-desc">自动生成签署流程与签署节点</div>
+          <div class="module-sub">多角色签署顺序</div>
+        </div>
+        <div class="module m-support">
+          <div class="module-title">通知推送</div>
+          <div class="module-desc">推送签署任务给患者/家属</div>
+          <div class="module-sub">APP/短信/小程序</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 阶段3 -->
+  <div class="step">
+    <div class="step-left">
+      <div class="step-num">3</div>
+      <div class="step-name">患者签署</div>
+      <div class="step-line"></div>
+    </div>
+    <div class="step-right">
+      <div class="modules">
+        <div class="module m-core">
+          <div class="module-title">电子签名</div>
+          <div class="module-desc">患者在 APP/H5/小程序完成签署</div>
+          <div class="module-sub">手写/电子签章</div>
+        </div>
+        <div class="module m-core">
+          <div class="module-title">身份核验</div>
+          <div class="module-desc">签署前验证患者身份</div>
+          <div class="module-sub">人脸识别/短信验证码</div>
+        </div>
+      </div>
+      <div class="scenes">
+        <span class="scene"><span class="dot"></span>APP</span>
+        <span class="scene"><span class="dot"></span>小程序</span>
+        <span class="scene"><span class="dot"></span>H5</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 阶段4 -->
+  <div class="step">
+    <div class="step-left">
+      <div class="step-num">4</div>
+      <div class="step-name">存证闭环</div>
+    </div>
+    <div class="step-right">
+      <div class="modules">
+        <div class="module m-core">
+          <div class="module-title">存证归档</div>
+          <div class="module-desc">签署文件与审计日志归档</div>
+          <div class="module-sub">证据链固化</div>
+        </div>
+        <div class="module m-support">
+          <div class="module-title">回传 HIS</div>
+          <div class="module-desc">签署结果回传业务系统</div>
+          <div class="module-sub">状态同步</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+</body>
+</html>

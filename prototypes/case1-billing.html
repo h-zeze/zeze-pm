@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>SaaS计费模型</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;background:#F5F7FA;padding:24px;color:#333}
+.canvas{width:900px;margin:0 auto;background:#fff;border-radius:8px;padding:32px 40px;box-shadow:0 2px 16px rgba(0,0,0,.06)}
+h1{text-align:center;font-size:20px;color:#1A1A1A;margin-bottom:4px;font-weight:600}
+.subtitle{text-align:center;font-size:12px;color:#8C8C8C;margin-bottom:24px}
+
+/* 三级架构 */
+.levels{display:flex;flex-direction:column;gap:0;margin-bottom:24px}
+.level{display:flex;align-items:stretch;border-radius:8px;overflow:hidden;border:1px solid #E8F0FB;margin-bottom:12px}
+.level-left{width:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 12px;color:#fff;font-weight:700;font-size:14px;letter-spacing:2px;writing-mode:vertical-lr}
+.level.l1 .level-left{background:linear-gradient(180deg,#1A5C9E,#0D3A6E)}
+.level.l2 .level-left{background:linear-gradient(180deg,#2B7CC8,#1A5C9E)}
+.level.l3 .level-left{background:linear-gradient(180deg,#4A9FE8,#2B7CC8)}
+.level-right{flex:1;display:flex;gap:0}
+.level-item{flex:1;padding:16px 14px;background:#FAFBFE;border-right:1px solid #E8F0FB}
+.level-item:last-child{border-right:none}
+.level-item-title{font-size:12px;font-weight:600;color:#1A3F6E;margin-bottom:4px}
+.level-item-desc{font-size:10px;color:#8C8C8C;line-height:1.4}
+.level-item-tag{display:inline-block;font-size:9px;padding:2px 6px;border-radius:3px;background:#E8F0FB;color:#1A5C9E;margin-top:4px}
+
+/* 数据流向 */
+.flow{display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:20px;padding:0 40px}
+.flow-node{padding:8px 16px;background:#1A5C9E;color:#fff;border-radius:6px;font-size:12px;font-weight:600}
+.flow-arrow{width:32px;height:2px;background:#D0E3F5;position:relative}
+.flow-arrow::after{content:'';position:absolute;right:0;top:-4px;width:0;height:0;border-left:6px solid #D0E3F5;border-top:5px solid transparent;border-bottom:5px solid transparent}
+
+/* 收费维度 */
+.dimensions{display:flex;gap:12px}
+.dimension{flex:1;padding:14px;background:#FAFBFE;border:1px solid #E8F0FB;border-radius:6px}
+.dimension-title{font-size:12px;font-weight:600;color:#1A3F6E;margin-bottom:4px}
+.dimension-desc{font-size:10px;color:#8C8C8C;line-height:1.4}
+.dimension-items{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px}
+.dimension-item{font-size:9px;padding:2px 8px;background:#E8F0FB;color:#1A5C9E;border-radius:3px}
+</style>
+</head>
+<body>
+<div class="canvas">
+<h1>SaaS 计费模型</h1>
+<p class="subtitle">订单→账单→套餐三级计费架构</p>
+
+<!-- 三级架构 -->
+<div class="levels">
+  <div class="level l1">
+    <div class="level-left">套餐</div>
+    <div class="level-right">
+      <div class="level-item">
+        <div class="level-item-title">基础套餐</div>
+        <div class="level-item-desc">基础签署能力 + 有限存储</div>
+        <div class="level-item-tag">入门</div>
+      </div>
+      <div class="level-item">
+        <div class="level-item-title">标准套餐</div>
+        <div class="level-item-desc">全功能签署 + 批量操作 + 存证</div>
+        <div class="level-item-tag">主力</div>
+      </div>
+      <div class="level-item">
+        <div class="level-item-title">企业套餐</div>
+        <div class="level-item-desc">定制化部署 + 专属服务 + API 接入</div>
+        <div class="level-item-tag">定制</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="level l2">
+    <div class="level-left">账单</div>
+    <div class="level-right">
+      <div class="level-item">
+        <div class="level-item-title">订阅账单</div>
+        <div class="level-item-desc">按周期计费，固定金额</div>
+        <div class="level-item-tag">月/年</div>
+      </div>
+      <div class="level-item">
+        <div class="level-item-title">用量账单</div>
+        <div class="level-item-desc">按实际使用量计费</div>
+        <div class="level-item-tag">按量</div>
+      </div>
+      <div class="level-item">
+        <div class="level-item-title">增值服务</div>
+        <div class="level-item-desc">加解密、存证报告等附加服务</div>
+        <div class="level-item-tag">按需</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="level l3">
+    <div class="level-left">订单</div>
+    <div class="level-right">
+      <div class="level-item">
+        <div class="level-item-title">订单状态</div>
+        <div class="level-item-desc">待支付→已支付→生效中→已过期</div>
+        <div class="level-item-tag">生命周期</div>
+      </div>
+      <div class="level-item">
+        <div class="level-item-title">订单管理</div>
+        <div class="level-item-desc">创建/续费/升级/退款</div>
+        <div class="level-item-tag">CRUD</div>
+      </div>
+      <div class="level-item">
+        <div class="level-item-title">账单对账</div>
+        <div class="level-item-desc">自动扣费、发票、对账单</div>
+        <div class="level-item-tag">财务</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 数据流向 -->
+<div class="flow">
+  <div class="flow-node">订单</div>
+  <div class="flow-arrow"></div>
+  <div class="flow-node">账单生成</div>
+  <div class="flow-arrow"></div>
+  <div class="flow-node">计费引擎</div>
+  <div class="flow-arrow"></div>
+  <div class="flow-node">财务系统</div>
+</div>
+
+<!-- 收费维度 -->
+<div class="dimensions">
+  <div class="dimension">
+    <div class="dimension-title">数字证书授权</div>
+    <div class="dimension-desc">按授权数量计费</div>
+    <div class="dimension-items">
+      <span class="dimension-item">证书签发</span>
+      <span class="dimension-item">证书续期</span>
+    </div>
+  </div>
+  <div class="dimension">
+    <div class="dimension-title">扫码加解密</div>
+    <div class="dimension-desc">按调用次数计费</div>
+    <div class="dimension-items">
+      <span class="dimension-item">加密服务</span>
+      <span class="dimension-item">解密服务</span>
+    </div>
+  </div>
+  <div class="dimension">
+    <div class="dimension-title">签署文件</div>
+    <div class="dimension-desc">按签署次数计费</div>
+    <div class="dimension-items">
+      <span class="dimension-item">单次签署</span>
+      <span class="dimension-item">批量签署</span>
+    </div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>

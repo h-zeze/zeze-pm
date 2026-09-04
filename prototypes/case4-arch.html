@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:#F8F9FA;padding:40px;color:#333}
+.canvas{width:1400px;margin:0 auto;background:#fff;border-radius:8px;padding:40px 48px;box-shadow:0 2px 16px rgba(0,0,0,.06)}
+h1{text-align:center;font-size:24px;color:#1A1A1A;margin-bottom:6px;font-weight:700}
+.subtitle{text-align:center;font-size:13px;color:#8C8C8C;margin-bottom:36px}
+.layers{display:flex;flex-direction:column-reverse;gap:12px}
+.layer{display:flex;align-items:stretch;border-radius:8px;overflow:hidden;border:1px solid #E8F0FB}
+.layer-left{width:160px;display:flex;align-items:center;justify-content:center;padding:24px 16px;color:#fff;font-weight:700;font-size:15px;letter-spacing:2px;writing-mode:vertical-lr}
+.layer.l1 .layer-left{background:linear-gradient(180deg,#1A5C9E,#0D3A6E)}
+.layer.l2 .layer-left{background:linear-gradient(180deg,#2B7CC8,#1A5C9E)}
+.layer.l3 .layer-left{background:linear-gradient(180deg,#4A9FE8,#2B7CC8)}
+.layer.l4 .layer-left{background:linear-gradient(180deg,#BFD8F0,#4A9FE8)}
+.layer-right{flex:1;display:flex;gap:0}
+.layer-item{flex:1;padding:20px 16px;background:#FAFBFE;border-right:1px solid #E8F0FB}
+.layer-item:last-child{border-right:none}
+.layer-item-title{font-size:13px;font-weight:600;color:#1A3F6E;margin-bottom:6px}
+.layer-item-desc{font-size:11px;color:#8C8C8C;line-height:1.4}
+.layer-item-tag{display:inline-block;font-size:9px;padding:2px 6px;border-radius:3px;background:#E8F0FB;color:#1A5C9E;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="canvas">
+<h1>系统架构</h1>
+<p class="subtitle">终端采集层→实时处理层→存证归档层→业务对接层</p>
+<div class="layers">
+  <div class="layer l4">
+    <div class="layer-left">业务对接层</div>
+    <div class="layer-right">
+      <div class="layer-item"><div class="layer-item-title">业务系统对接</div><div class="layer-item-desc">签署结果回传业务系统</div><div class="layer-item-tag">状态同步</div></div>
+      <div class="layer-item"><div class="layer-item-title">数据统计</div><div class="layer-item-desc">面签数据多维度统计</div><div class="layer-item-tag">报表</div></div>
+      <div class="layer-item"><div class="layer-item-title">监管报送</div><div class="layer-item-desc">合规数据上报</div><div class="layer-item-tag">合规</div></div>
+    </div>
+  </div>
+  <div class="layer l3">
+    <div class="layer-left">存证归档层</div>
+    <div class="layer-right">
+      <div class="layer-item"><div class="layer-item-title">结构化存证</div><div class="layer-item-desc">音视频+签名+时间戳固化</div><div class="layer-item-tag">证据链</div></div>
+      <div class="layer-item"><div class="layer-item-title">归档管理</div><div class="layer-item-desc">存证文件检索与导出</div><div class="layer-item-tag">可追溯</div></div>
+    </div>
+  </div>
+  <div class="layer l2">
+    <div class="layer-left">实时处理层</div>
+    <div class="layer-right">
+      <div class="layer-item"><div class="layer-item-title">实时音视频处理</div><div class="layer-item-desc">流媒体录制、转码、存储</div><div class="layer-item-tag">低延迟</div></div>
+      <div class="layer-item"><div class="layer-item-title">AI 质检</div><div class="layer-item-desc">实时识别异常片段与风险</div><div class="layer-item-tag">智能</div></div>
+      <div class="layer-item"><div class="layer-item-title">关键节点标注</div><div class="layer-item-desc">业务节点自动打标</div><div class="layer-item-tag">自动化</div></div>
+    </div>
+  </div>
+  <div class="layer l1">
+    <div class="layer-left">终端采集层</div>
+    <div class="layer-right">
+      <div class="layer-item"><div class="layer-item-title">PAD 端</div><div class="layer-item-desc">柜台面签、现场采集</div><div class="layer-item-tag">院内场景</div></div>
+      <div class="layer-item"><div class="layer-item-title">手机端</div><div class="layer-item-desc">远程面签、移动采集</div><div class="layer-item-tag">远程场景</div></div>
+      <div class="layer-item"><div class="layer-item-title">PC 端</div><div class="layer-item-desc">管理后台、质检终端</div><div class="layer-item-tag">管理</div></div>
+    </div>
+  </div>
+</div>
+</div>
+</body>
+</html>

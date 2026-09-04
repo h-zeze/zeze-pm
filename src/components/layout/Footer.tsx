@@ -1,4 +1,4 @@
-import { Mail, Linkedin } from 'lucide-react';
+import { Mail, Linkedin, Phone } from 'lucide-react';
 import { site, isPlaceholder } from '@/data/site';
 import { Placeholder } from '@/components/ui/Placeholder';
 
@@ -17,6 +17,7 @@ type Channel = {
 
 const channels: Channel[] = [
   { icon: Mail, label: 'Email', value: site.contact.email, href: (v) => `mailto:${v}` },
+  { icon: Phone, label: 'Phone', value: (site.contact as Record<string, string>).phone || '', href: (v) => `tel:${v}` },
   { icon: Linkedin, label: 'LinkedIn', value: site.contact.linkedin, href: (v) => v },
 ];
 

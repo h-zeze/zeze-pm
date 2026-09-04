@@ -34,19 +34,20 @@ export const site = {
   /** 待填：真实姓名 */
   name: ph('姓名待填'),
 
-  title: '复杂业务场景下的产品设计者',
-  titlePlain: '复杂业务场景下的',
+  title: 'B 端 SaaS 产品设计者',
+  titlePlain: 'B 端 SaaS',
   titleAccent: '产品设计者',
 
-  tagline: '专注企业级 B 端产品、数字签署、身份认证领域。',
+  tagline: '3 年 B 端产品经验，主攻 SaaS 平台、合规体系与计费设计。',
   intro:
-    '从业务洞察到产品落地，打造安全可靠、可规模化的软件产品。',
+    '主导 SaaS 签约平台、数据中台、等保合规与计费体系的产品设计，逐版本推进迭代，累计服务 2000+ 企业客户。',
 
-  domains: '数字签署 / 身份认证 / 企业级 B 端',
+  domains: 'SaaS 平台 / 合规体系 / 计费设计',
 
   /** 联系方式 —— 全部待填 */
   contact: {
-    email: ph('邮箱待填'),
+    email: '15776451**qq.com',
+    phone: '18664****14',
     linkedin: ph('LinkedIn 链接待填'),
   },
 } as const;

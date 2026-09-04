@@ -14,17 +14,19 @@ export function About() {
   return (
     <section id="about" className="border-t border-line-soft bg-surface py-20 lg:py-28">
       <div className="shell grid gap-12 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-16">
-        {/* 左：头像位 + 数据点 */}
+        {/* 左：技能标签 + 数据点 */}
         <div>
           <Reveal>
-            <div
-              className="grid h-[200px] w-[200px] place-items-center rounded-lg border border-line
-                         bg-bg shadow-e1"
-              aria-hidden="true"
-            >
-              <span className="font-display text-[64px] font-bold tracking-display text-fg-2/30">
-                {about.avatarInitial}
-              </span>
+            {/* 技能药丸 */}
+            <div className="flex flex-wrap gap-2">
+              {about.skills.map((s) => (
+                <span
+                  key={s}
+                  className="inline-flex items-center rounded-full bg-accent-soft px-3 py-1 text-[12px] font-medium text-accent transition-all duration-200 hover:-translate-y-px hover:shadow-sm"
+                >
+                  {s}
+                </span>
+              ))}
             </div>
 
             <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5">
