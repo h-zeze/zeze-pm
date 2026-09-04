@@ -163,10 +163,10 @@
   .case-tabbar button.on {
     @apply bg-accent-soft text-accent;
   }
-  /* 移动端给底部悬浮栏留出空间 */
+  /* 移动端底部 padding（tabbar 已隐藏，保留适当间距） */
   @media (max-width: 1023px) {
-    .case-tabbar { @apply block; }
-    article.shell { @apply pb-24; }
+    .case-tabbar { @apply hidden; }
+    article.shell { @apply pb-16; }
   }
   @media (min-width: 1024px) {
     .case-tabbar { @apply hidden; }

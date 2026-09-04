@@ -5,12 +5,12 @@ import { Footer } from '@/components/layout/Footer';
 import { ScrollRestore } from '@/components/ui/ScrollRestore';
 
 export const metadata: Metadata = {
-  title: 'Z. — 高级 B 端产品经理作品集',
+  title: 'ZEZE-PM',
   description:
     '专注企业级 B 端产品、数字签署、身份认证领域。从业务洞察到产品落地，打造安全可靠、可规模化的软件产品。',
   icons: { icon: '/favicon.svg' },
   openGraph: {
-    title: 'Z. — 高级 B 端产品经理作品集',
+    title: 'ZEZE-PM',
     description:
       '专注企业级 B 端产品、数字签署、身份认证领域。从业务洞察到产品落地，打造安全可靠、可规模化的软件产品。',
     type: 'website',

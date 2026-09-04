@@ -27,9 +27,9 @@ export function phText(v: string): string {
 
 export const site = {
   /** Logo 文字 */
-  logo: 'ZE',
-  logoFull: 'ZEZE',
-  role: 'Product Manager',
+  logo: 'ZEZE-PM',
+  logoFull: 'ZEZE-PM',
+  role: '',
 
   /** 待填：真实姓名 */
   name: ph('姓名待填'),
