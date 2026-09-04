@@ -156,18 +156,18 @@ export function CaseDetail({ data }: { data: CaseStudy }) {
               <p className="mt-3 text-[14.5px] leading-relaxed text-muted">点击图片可查看大图，左右滑动查看更多终端</p>
 
               {/* 横向滚动画廊 */}
-              <div className="mt-6 -mx-4 px-4 lg:-mx-0 lg:px-0 overflow-x-auto pb-3">
-                <div className="flex gap-5" style={{ minWidth: 'min-content' }}>
+              <div className="mt-6 -mx-4 px-4 lg:-mx-0 lg:px-0 overflow-x-auto overflow-y-hidden pb-3 overscroll-x-contain">
+                <div className="flex gap-4 lg:gap-5" style={{ minWidth: 'min-content' }}>
                   {data.productView!.map((s, i) => (
                     <div
                       key={s.title}
-                      className="group relative flex-none w-[260px] cursor-pointer"
+                      className="group relative flex-none w-[200px] sm:w-[230px] lg:w-[260px] cursor-pointer"
                       onClick={() => setPreviewIdx(i)}
                     >
                       {/* 统一外框：圆角边框 + 微阴影 */}
                       <div className="relative overflow-hidden rounded-2xl border border-line bg-white shadow-e1 transition-all duration-200 group-hover:shadow-e2 group-hover:-translate-y-1">
-                        {/* 图片区：固定高度，object-contain 完整展示 */}
-                        <div className="relative h-[320px] overflow-hidden bg-[#f8f8fb]">
+                        {/* 图片区：响应式高度，object-contain 完整展示 */}
+                        <div className="relative h-[260px] sm:h-[290px] lg:h-[320px] overflow-hidden bg-[#f8f8fb]">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={s.img}
@@ -257,7 +257,7 @@ function Figure({ figure }: { figure: { title: string; desc: string; img?: strin
     );
   }
   return (
-    <figure className="mt-5 flex aspect-[16/7] flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-line bg-surface-2 px-6 text-center">
+    <figure className="mt-5 flex aspect-[16/9] sm:aspect-[16/7] flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-line bg-surface-2 px-4 sm:px-6 text-center">
       <figcaption className="font-mono text-[12px] font-semibold tracking-capsx text-accent">{figure.title}</figcaption>
       <p className="max-w-[46ch] text-[13px] text-muted">{figure.desc}</p>
     </figure>
