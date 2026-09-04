@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { site, isPlaceholder } from '@/data/site';
 import { about } from '@/data/about';
@@ -16,6 +17,7 @@ import { CountUp } from '@/components/ui/CountUp';
 export function Hero() {
   const nameUnset = isPlaceholder(site.name);
   const emailUnset = isPlaceholder(site.contact.email);
+  const [showContactModal, setShowContactModal] = useState(false);
 
   return (
     <section id="hero" className="relative overflow-hidden bg-bg">
@@ -59,10 +61,10 @@ export function Hero() {
                   <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                 </span>
               ) : (
-                <a href={`mailto:${site.contact.email}`} className="btn btn-primary">
+                <button onClick={() => setShowContactModal(true)} className="btn btn-primary">
                   联系我
                   <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                </a>
+                </button>
               )}
               <span className="font-mono text-[12px] uppercase tracking-capsx text-meta">
                 {nameUnset ? '真实姓名待填' : site.name}
@@ -90,6 +92,33 @@ export function Hero() {
           <HeroMeta />
         </Reveal>
       </div>
+
+      {/* 联系弹窗 */}
+      {showContactModal && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-fg/50 backdrop-blur-sm"
+          onClick={() => setShowContactModal(false)}
+        >
+          <div
+            className="mx-4 max-w-sm rounded-lg bg-white p-8 text-center shadow-e3"
+            style={{ boxShadow: '0px 0px 0px 1px rgba(0,0,0,0.08), 0px 8px 30px rgba(0,0,0,0.12)' }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <p className="text-[15px] font-medium leading-relaxed text-fg">
+              感谢您的关注
+            </p>
+            <p className="mt-3 text-[13px] leading-relaxed text-muted">
+              如果您对我的经历感兴趣，欢迎通过您获取到本网站的渠道与我联系。
+            </p>
+            <button
+              onClick={() => setShowContactModal(false)}
+              className="btn btn-primary mt-6 mx-auto"
+            >
+              我知道了
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

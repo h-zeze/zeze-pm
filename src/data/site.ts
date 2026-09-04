@@ -32,7 +32,7 @@ export const site = {
   role: '',
 
   /** 待填：真实姓名 */
-  name: ph('姓名待填'),
+  name: '小泽',
 
   title: 'B 端 SaaS 产品设计者',
   titlePlain: 'B 端 SaaS',

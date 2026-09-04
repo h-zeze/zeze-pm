@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>黄森泽 — 产品经理简历</title>
+<link href="./简历_files/css2" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1a1a;
+  --ink-mid: #333;
+  --ink-light: #555;
+  --ink-faint: #888;
+  --accent: #2c5282;
+  --border: #e2e2e2;
+  --sans: 'Source Sans 3', 'Helvetica Neue', sans-serif;
+  --serif: 'Noto Serif SC', Georgia, serif;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:var(--sans); background:#f0f0f0; color:var(--ink); -webkit-font-smoothing:antialiased; }
+
+.paper {
+  width:210mm; min-height:297mm; margin:30px auto;
+  background:#fff; box-shadow:0 1px 8px rgba(0,0,0,0.06);
+  padding:28px 40px 24px;
+}
+
+/* ===== HEADER CARD ===== */
+.header {
+  background:rgba(255,255,255,0.85);
+  border-radius:6px;
+  box-shadow:0 2px 12px rgba(0,0,0,0.06);
+  padding:18px 22px 16px;
+  display:flex; justify-content:space-between; align-items:center;
+  margin-bottom:18px;
+  border-bottom:2px solid var(--ink);
+}
+.header-left { flex:1; padding-right:16px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
+.header-name {
+  font-family:var(--serif); font-size:28px; font-weight:700;
+  color:var(--ink); letter-spacing:3px; line-height:1.2;
+}
+.header-contact {
+  margin-top:6px; font-size:10.5px; color:var(--ink-light);
+  display:flex; gap:14px; flex-wrap:wrap;
+}
+.header-contact span { display:inline-flex; align-items:center; gap:4px; }
+.header-contact svg { width:10px; height:10px; flex-shrink:0; stroke:var(--ink-light); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.header-contact span::before {
+  content:'·'; margin-right:14px; color:var(--ink-faint);
+}
+.header-contact span:first-child::before { content:''; margin:0; }
+.header-right {
+  display:flex; align-items:center; gap:10px; flex-shrink:0;
+}
+.header-photo {
+  width:72px; height:96px; flex-shrink:0;
+  border-radius:2px; overflow:hidden;
+}
+.header-photo img { width:100%; height:100%; object-fit:cover; }
+.header-qr {
+  display:flex; flex-direction:column; align-items:center; gap:2px; flex-shrink:0;
+}
+.header-qr img { width:52px; height:52px; }
+.header-qr span {
+  font-size:6.5px; color:var(--ink-faint); text-align:center; line-height:1.1;
+}
+
+/* ===== SECTIONS ===== */
+.section { margin-bottom:14px; }
+.section:last-child { margin-bottom:0; }
+.section-title {
+  display:flex; align-items:center; gap:8px; margin-bottom:8px;
+}
+.section-title .tag {
+  font-size:10px; font-weight:700; color:#fff; background:var(--ink); padding:3px 10px; border-radius:2px; flex-shrink:0;
+}
+
+/* Summary */
+.summary { font-size:11px; color:var(--ink-mid); line-height:1.75; }
+.summary ul { list-style:none; padding:0; }
+.summary li { padding-left:10px; position:relative; margin-bottom:2px; }
+.summary li::before { content:''; position:absolute; left:0; top:6px; width:3.5px; height:3.5px; border-radius:50%; background:var(--accent); opacity:0.5; }
+
+/* Skills */
+.skills-grid { display:grid; grid-template-columns:1fr 1fr; gap:3px 20px; }
+.skill-row { font-size:11px; color:var(--ink-mid); line-height:1.6; }
+.skill-row strong { color:var(--ink); font-weight:600; }
+
+/* Experience */
+.exp { margin-bottom:12px; padding-bottom:12px; border-bottom:1px solid var(--border); }
+.exp:last-child { margin-bottom:0; padding-bottom:0; border-bottom:none; }
+.exp-head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:1px; }
+.exp-company { font-size:12.5px; font-weight:600; color:var(--ink); }
+.exp-role { font-weight:400; color:var(--ink-light); font-size:11.5px; margin-left:4px; }
+.exp-date { font-size:10.5px; color:var(--ink-faint); }
+.exp-list { list-style:none; padding:0; }
+.exp-list li { font-size:11px; color:var(--ink-mid); padding-left:10px; position:relative; margin-bottom:2px; line-height:1.6; }
+.exp-list li::before { content:'–'; position:absolute; left:0; color:var(--ink-faint); }
+
+/* Project */
+.proj { margin-bottom:10px; padding-bottom:10px; border-bottom:1px solid var(--border); }
+.proj:last-child { margin-bottom:0; padding-bottom:0; border-bottom:none; }
+.proj-head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:2px; }
+.proj-name { font-size:12px; font-weight:600; color:var(--ink); }
+.proj-meta { font-size:10.5px; color:var(--ink-faint); }
+.proj-desc { font-size:10.5px; color:var(--ink-light); margin-bottom:3px; }
+.proj-list { list-style:none; padding:0; }
+.proj-list li { font-size:11px; color:var(--ink-mid); padding-left:10px; position:relative; margin-bottom:2px; line-height:1.6; }
+.proj-list li::before { content:'–'; position:absolute; left:0; color:var(--ink-faint); }
+
+/* Edu */
+.edu { font-size:11px; color:var(--ink-mid); }
+
+@media print {
+  body { background:#fff; }
+  .paper { box-shadow:none; margin:0; padding:16px 24px 12px; min-height:auto; }
+  .header { background:#fff; box-shadow:none; padding:12px 16px 10px; }
+  .header-photo { border:none; }
+  .section { margin-bottom:10px; }
+  .exp { margin-bottom:8px; padding-bottom:8px; }
+  .proj { margin-bottom:7px; padding-bottom:7px; }
+  .section-title .tag { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .summary li::before { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  @page { margin:0; size:A4; }
+}
+</style>
+</head>
+<body>
+
+<div class="paper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-photo"><img src="./简历_files/简历照片.jpg" alt="黄森泽"></div>
+    <div class="header-left">
+      <div class="header-name">黄森泽&nbsp; <span style="color: var(--accent); font-size: 11px; letter-spacing: 0.5px; font-family: var(--sans);">求职意向：产品经理</span></div>
+      <div class="header-contact">
+        <span>
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          广州
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          18664656814</span>
+        <span>
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          1577645167@qq.com
+        </span>
+      </div>
+    </div>
+    <div class="header-qr">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=128x128&data=https://zeze-pm.pages.dev/" alt="案例">
+      <span>扫码查看案例</span>
+    </div>
+  </div>
+
+  <!-- 个人摘要 -->
+  <div class="section">
+    <div class="section-title"><span class="tag">个人摘要</span></div>
+    <div class="summary">
+      <ul>
+        <li>3年B端产品经验，覆盖SaaS平台、数据流转中台、等保合规和搭建SaaS计费体系（订单+账单+套餐），支持多租户差异化定价</li>
+        <li>负责电子签署产品线，覆盖管理后台、门户端、微信小程序和APP四个终端，累计服务2000多家企业客户</li>
+        <li>熟悉数字证书和密码服务底层逻辑，能将合规要求转化为可落地的产品方案。同时具备政务数据流转系统参与经验</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 工作经历 -->
+  <div class="section">
+    <div class="section-title"><span class="tag">工作经历</span></div>
+
+    <div class="exp">
+      <div class="exp-head">
+        <span><span class="exp-company">某科技股份有限公司</span><span class="exp-role">· 产品经理</span></span>
+        <span class="exp-date">2023.06 — 至今</span>
+      </div>
+      <ul class="exp-list">
+        <li>负责电子签署产品线从需求到上线的全流程产品设计</li>
+        <li>参与SaaS计费体系从0到1搭建，支撑平台商业化变现</li>
+        <li>作为产品侧对接窗口，协调售前、法务、商务和业务团队的诉求</li>
+        <li>制定迭代计划与需求优先级排序机制，保障研发节奏稳定推进</li>
+        <li>负责产品验收标准与数据验证机制，保障上线质量</li>
+        <li>任职期间获年度优秀员工评定</li>
+      </ul>
+    </div>
+
+    <div class="exp">
+      <div class="exp-head">
+        <span><span class="exp-company">广州力麒智能科技有限公司</span><span class="exp-role">· 产品助理</span></span>
+        <span class="exp-date">2022.06 — 2023.06</span>
+      </div>
+      <ul class="exp-list">
+        <li>参与省级数据中台项目，对接30+省级部门，协助调研梳理跨部门业务流程与数据需求</li>
+        <li>参与数据中台建设，统一归集分散在各业务系统的数据资源，建立数据标准与共享机制</li>
+        <li>任职期间获年度优秀员工评定</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 项目经历 -->
+  <div class="section">
+    <div class="section-title"><span class="tag">项目经历</span></div>
+
+    <div class="proj">
+      <div class="proj-head">
+        <span class="proj-name">SAAS签约平台</span>
+        <span class="proj-meta">产品经理 · 2023.06 — 至今</span>
+      </div>
+      <div class="proj-desc">面向企业提供电子合同签署、政务行业提供签章加解密等服务，累计接入30+项目，覆盖管理后台、门户端、微信小程序和APP四个终端。</div>
+      <ul class="proj-list">
+        <li>负责平台核心功能的产品设计：实名认证、电子签章、订单体系、扫码服务等模块</li>
+        <li>搭建SaaS计费模型（订单+账单+套餐三级架构），实现多租户差异化定价策略</li>
+        <li>规划收费维度：数字证书授权、扫码加解密服务、签署文件次数等</li>
+        <li>独立完成高保真原型与PRD输出，组织研发评审并推动需求落地</li>
+      </ul>
+    </div>
+
+    <div class="proj">
+      <div class="proj-head">
+        <span class="proj-name">手写签名系统</span>
+        <span class="proj-meta">产品经理 · 2023.06 — 至今</span>
+      </div>
+      <div class="proj-desc">面向医院患者场景，解决知情同意书、手术同意书等医疗文书的电子签署需求。集成AI笔迹识别功能，覆盖签名采集→签名验证→签名存证完整链路。</div>
+      <ul class="proj-list">
+        <li>搭建APP端、小程序端、管理后台三端产品形态，作为公司标准化签署产品线之一对外交付</li>
+        <li>梳理完整业务链路：从HIS系统发起签署任务，到系统生成签署流程，再到患者通过APP/H5/小程序完成签署，形成端到端闭环</li>
+        <li>集成AI笔迹识别引擎，实现笔迹特征提取、书写轨迹分析与真伪鉴别</li>
+        <li>产品已上线10+医院投入使用</li>
+      </ul>
+    </div>
+
+    <div class="proj">
+      <div class="proj-head">
+        <span class="proj-name">业务受理平台</span>
+        <span class="proj-meta">产品经理 · 2024.10 — 至今</span>
+      </div>
+      <div class="proj-desc">面向内部运营人员的业务受理系统，涵盖用户实名认证、证书业务办理、存证管理等功能。</div>
+      <ul class="proj-list">
+        <li>设计审核流转机制，覆盖业务审核中→审核完成的全生命周期状态管理</li>
+        <li>基于合规性要求，定义电子档案存储字段规范，确保业务操作数据真实可追溯</li>
+        <li>设计开放API对接方案，支持第三方系统接入与服务调用</li>
+        <li>接入AI预审能力，对申请材料进行关键字段识别与格式校验，自动标记异常case转入人工队列，人工审核工作量降低40%</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 技能 -->
+  <div class="section">
+    <div class="section-title"><span class="tag">技能</span></div>
+    <div class="skills-grid">
+      <div class="skill-row"><strong>产品工具：</strong>Axure · Mastergo · SQL</div>
+      <div class="skill-row"><strong>AI提效工具：</strong>使用 Hermes Agent 等AI工具辅助需求分析、PRD撰写等日常工作</div>
+      <div class="skill-row"><strong>行业经验：</strong>SaaS产品 · SAAS计费体系 · 医疗信息化 · 数据中台</div>
+    </div>
+  </div>
+
+  <!-- 教育背景 -->
+  <div class="section">
+    <div class="section-title"><span class="tag">教育背景</span></div>
+    <div class="edu">
+      <div class="exp-head">
+        <span><span class="exp-company">华南理工大学</span><span class="exp-role">· 数字媒体技术 · 非全日制本科</span></span>
+        <span class="exp-date">2019.09 — 2022.06</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

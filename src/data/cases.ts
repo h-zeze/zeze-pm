@@ -195,13 +195,13 @@ export const caseStudies: readonly CaseStudy[] = [
     slug: 'case-3',
     title: '业务受理平台 · 审核流转',
     domain: '实名认证 · 证书办理 · AI 预审',
-    year: '2022',
+    year: '2024.10',
     summary:
       '面向内部运营人员的业务受理系统，涵盖用户实名认证、证书业务办理、存证管理等功能；' +
       '接入 AI 预审能力，自动标记异常 case 转入人工队列，人工审核工作量降低 40%。',
     tags: ['业务受理', '审核流转', 'AI 预审'],
     cover: '/images/case3-cover.png',
-    overview: { role: '产品经理', team: '研发 + 运营 + 业务', period: '2022.06 — 至今' },
+    overview: { role: '产品经理', team: '研发 + 运营 + 业务', period: '2024.10 — 至今' },
     blocks: [
       {
         no: '01',
