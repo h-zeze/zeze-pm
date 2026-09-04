@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8"/>
+<style>
+  :root{--accent:#1677FF;--ink:#243043;--muted:#5C6B82;--line:#AEB9CC;--grid:#E8ECF3;--node:#FFFFFF;--node-b:#9FB0C9;--bg:#FBFAF9;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Space Grotesk','Plus Jakarta Sans',ui-monospace,monospace;background:var(--bg);color:var(--ink);padding:36px 40px;-webkit-font-smoothing:antialiased}
+  .ttl{font-size:17px;font-weight:700;letter-spacing:.01em}
+  .sub{font-size:11.5px;color:var(--muted);margin-top:4px;margin-bottom:16px;font-family:'Space Grotesk'}
+  svg{display:block;width:100%;max-width:920px;height:auto}
+  .g{stroke:var(--grid);stroke-width:1}
+  .lane{fill:#F7F9FC;stroke:var(--line);stroke-width:1;stroke-dasharray:3 5}
+  .lane-t{fill:var(--muted);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-family:'Space Grotesk'}
+  .node{fill:var(--node);stroke:var(--node-b);stroke-width:1.3}
+  .node.acc{stroke:var(--accent);stroke-width:1.8}
+  .node-t{fill:var(--ink);font-size:12px;font-weight:700;text-anchor:middle;font-family:'Space Grotesk'}
+  .node-s{fill:var(--muted);font-size:9.5px;text-anchor:middle;font-family:'Space Grotesk';letter-spacing:.02em}
+  .edge{fill:none;stroke:var(--line);stroke-width:1.4}
+  .edge.acc{stroke:var(--accent);stroke-width:1.8}
+  .arrow{fill:var(--accent)}
+  .tag{fill:#fff;stroke:var(--accent);stroke-width:1;font-size:9px;font-weight:700;font-family:'Space Grotesk'}
+  .legend{margin-top:16px;font-size:10.5px;color:var(--muted);font-family:'Space Grotesk';display:flex;gap:18px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:13px;height:9px;border:1.3px solid var(--node-b);background:#fff}
+  .sw.acc{border-color:var(--accent)}
+</style>
+</head>
+<body>
+  <div class="ttl">SIGN PLATFORM · COMPLIANCE BASE</div>
+  <div class="sub">Architecture — Layered (4 tiers) · draft v2.3</div>
+  <svg viewBox="0 0 920 470">
+    <defs>
+      <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path class="g" d="M24 0H0V24"/></pattern>
+    </defs>
+    <rect x="0" y="0" width="920" height="470" fill="url(#grid)" opacity=".5"/>
+
+    <rect class="lane" x="24" y="74" width="872" height="84"/>
+    <rect class="lane" x="24" y="172" width="872" height="84"/>
+    <rect class="lane" x="24" y="270" width="872" height="84"/>
+    <rect class="lane" x="24" y="368" width="872" height="74"/>
+    <text class="lane-t" x="36" y="66">TIER 1 · PRESENTATION</text>
+    <text class="lane-t" x="36" y="164">TIER 2 · BUSINESS</text>
+    <text class="lane-t" x="36" y="262">TIER 3 · DATA</text>
+    <text class="lane-t" x="36" y="360">TIER 4 · INTEGRATION</text>
+
+    <g>
+      <rect class="node" x="84" y="92" width="196" height="48" rx="4"/><text class="node-t" x="182" y="113">Portal</text><text class="node-s" x="182" y="128">unified entry</text>
+      <rect class="node" x="356" y="92" width="160" height="48" rx="4"/><text class="node-t" x="436" y="113">H5 Sign</text><text class="node-s" x="436" y="128">qr sign</text>
+      <rect class="node" x="600" y="92" width="160" height="48" rx="4"/><text class="node-t" x="680" y="113">APP SDK</text><text class="node-s" x="680" y="128">native</text>
+    </g>
+    <g>
+      <rect class="node acc" x="84" y="190" width="196" height="48" rx="4"/><text class="node-t" x="182" y="211">State Machine</text><text class="node-s" x="182" y="226">compliance gate</text>
+      <rect class="node" x="356" y="190" width="160" height="48" rx="4"/><text class="node-t" x="436" y="211">Identity</text><text class="node-s" x="436" y="226">real-name</text>
+      <rect class="node" x="600" y="190" width="160" height="48" rx="4"/><text class="node-t" x="680" y="211">Sign Engine</text><text class="node-s" x="680" y="226">multi-version</text>
+    </g>
+    <g>
+      <rect class="node" x="84" y="288" width="196" height="48" rx="4"/><text class="node-t" x="182" y="309">Cert Store</text><text class="node-s" x="182" y="324">lifecycle</text>
+      <rect class="node acc" x="356" y="288" width="160" height="48" rx="4"/><text class="node-t" x="436" y="309">Key Vault</text><text class="node-s" x="436" y="324">no-local</text>
+      <rect class="node" x="600" y="288" width="160" height="48" rx="4"/><text class="node-t" x="680" y="309">Audit Log</text><text class="node-s" x="680" y="324">traceable</text>
+    </g>
+    <g>
+      <rect class="node" x="84" y="384" width="196" height="46" rx="4"/><text class="node-t" x="182" y="404">Mobile CA</text><text class="node-s" x="182" y="418">qr std</text>
+      <rect class="node" x="356" y="384" width="160" height="46" rx="4"/><text class="node-t" x="436" y="404">KMS</text><text class="node-s" x="436" y="418">compliance</text>
+      <rect class="node" x="600" y="384" width="160" height="46" rx="4"/><text class="node-t" x="680" y="404">Reg. Report</text><text class="node-s" x="680" y="418">audit</text>
+    </g>
+
+    <path class="edge acc" d="M182,140 V165 H182 V190"/>
+    <path class="edge acc" d="M436,140 V165 H436 V190"/>
+    <path class="edge acc" d="M680,140 V165 H680 V190"/>
+    <path class="edge" d="M182,238 V263 H182 V288"/>
+    <path class="edge" d="M436,238 V263 H436 V288"/>
+    <path class="edge" d="M680,238 V263 H680 V288"/>
+    <path class="edge" d="M182,336 V361 H182 V384"/>
+    <path class="edge" d="M436,336 V361 H436 V384"/>
+    <path class="edge" d="M680,336 V361 H680 V384"/>
+    <g class="arrow"><path d="M176,190 h12 l-6,-6 z"/><path d="M430,190 h12 l-6,-6 z"/><path d="M674,190 h12 l-6,-6 z"/><path d="M176,288 h12 l-6,-6 z"/><path d="M430,288 h12 l-6,-6 z"/><path d="M674,288 h12 l-6,-6 z"/><path d="M176,384 h12 l-6,-6 z"/><path d="M430,384 h12 l-6,-6 z"/><path d="M674,384 h12 l-6,-6 z"/></g>
+
+    <rect class="tag" x="240" y="150" width="92" height="16" rx="3"/><text x="286" y="162" text-anchor="middle" fill="#1677FF" font-size="9" font-weight="700" font-family="'Space Grotesk'">real-name</text>
+    <rect class="tag" x="500" y="248" width="92" height="16" rx="3"/><text x="546" y="260" text-anchor="middle" fill="#1677FF" font-size="9" font-weight="700" font-family="'Space Grotesk'">key vault</text>
+  </svg>
+  <div class="legend"><span><i class="sw acc"></i>compliance-critical</span><span><i class="sw"></i>capability</span><span>↓ data flow</span></div>
+</body>
+</html>

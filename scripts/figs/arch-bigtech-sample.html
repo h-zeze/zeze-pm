@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8"/>
+<style>
+  :root{
+    --c-compute:#1677FF; --bg-compute:#EAF1FF;
+    --c-store:#F59E0B;  --bg-store:#FEF3E2;
+    --c-net:#8B5CF6;    --bg-net:#F3EEFE;
+    --c-sec:#15A05A;    --bg-sec:#E7F7EE;
+    --c-db:#06B6D4;     --bg-db:#E2F7FB;
+    --ink:#1F2733; --muted:#6B7280; --frame:#CBD5E1; --bg:#FBFAF9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Plus Jakarta Sans','Space Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:34px 38px;-webkit-font-smoothing:antialiased}
+  .ttl{font-size:17px;font-weight:700;font-family:'Space Grotesk',sans-serif;letter-spacing:-.01em}
+  .sub{font-size:11.5px;color:var(--muted);margin-top:4px;margin-bottom:16px}
+  svg{display:block;width:100%;max-width:960px;height:auto;font-family:'Plus Jakarta Sans',sans-serif}
+  .frame{fill:#FCFCFD;stroke:var(--frame);stroke-width:1.4;stroke-dasharray:5 4;rx:14}
+  .frame-t{fill:var(--muted);font-size:12px;font-weight:700;font-family:'Space Grotesk';letter-spacing:.04em}
+  .comp{stroke-width:1.6}
+  .ct{fill:var(--ink);font-size:12.5px;font-weight:700;text-anchor:middle}
+  .cs{fill:#fff;opacity:.92;font-size:9.5px;text-anchor:middle;font-family:'Space Grotesk'}
+  .edge{fill:none;stroke:#94A3B8;stroke-width:1.7}
+  .edge.sync{stroke:var(--c-compute)}
+  .edge.async{stroke:#94A3B8;stroke-dasharray:5 4}
+  .arr{fill:#94A3B8}
+  .arr.sync{fill:var(--c-compute)}
+  .lbl{fill:var(--muted);font-size:9px;font-weight:700;font-family:'Space Grotesk'}
+  .legend{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px 18px;font-size:10.5px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .chip{width:12px;height:12px;border-radius:3px}
+</style>
+</head>
+<body>
+  <div class="ttl">统一合规签署底座 · 系统架构</div>
+  <div class="sub">某数字签署平台 · 合规化改造 — 大厂架构图风格（分层分域）</div>
+  <svg viewBox="0 0 960 480">
+    <!-- 用户域 -->
+    <rect class="frame" x="24" y="56" width="912" height="78" rx="14"/>
+    <text class="frame-t" x="40" y="76">CLIENT · 接入域</text>
+    <g>
+      <rect class="comp" x="80" y="86" width="180" height="40" rx="7" fill="var(--bg-compute)" stroke="var(--c-compute)"/><text class="ct" x="170" y="104">统一签署门户</text><text class="cs" x="170" y="118">Web / H5</text>
+      <rect class="comp" x="390" y="86" width="170" height="40" rx="7" fill="var(--bg-compute)" stroke="var(--c-compute)"/><text class="ct" x="475" y="104">移动签署 H5</text><text class="cs" x="475" y="118">扫码即签</text>
+      <rect class="comp" x="700" y="86" width="170" height="40" rx="7" fill="var(--bg-compute)" stroke="var(--c-compute)"/><text class="ct" x="785" y="104">APP 原生</text><text class="cs" x="785" y="118">SDK</text>
+    </g>
+
+    <!-- 业务域 -->
+    <rect class="frame" x="24" y="158" width="912" height="96" rx="14"/>
+    <text class="frame-t" x="40" y="178">BUSINESS · 业务域</text>
+    <g>
+      <rect class="comp" x="80" y="190" width="180" height="46" rx="7" fill="var(--bg-net)" stroke="var(--c-net)"/><text class="ct" x="170" y="210">统一状态机</text><text class="cs" x="170" y="225">合规拦截</text>
+      <rect class="comp" x="300" y="190" width="160" height="46" rx="7" fill="var(--bg-sec)" stroke="var(--c-sec)"/><text class="ct" x="380" y="210">身份核验</text><text class="cs" x="380" y="225">实名+意愿</text>
+      <rect class="comp" x="520" y="190" width="160" height="46" rx="7" fill="var(--bg-net)" stroke="var(--c-net)"/><text class="ct" x="600" y="210">签署引擎</text><text class="cs" x="600" y="225">多版本</text>
+      <rect class="comp" x="740" y="190" width="150" height="46" rx="7" fill="var(--bg-sec)" stroke="var(--c-sec)"/><text class="ct" x="815" y="210">意愿确认</text><text class="cs" x="815" y="225">强制</text>
+    </g>
+
+    <!-- 数据域 -->
+    <rect class="frame" x="24" y="278" width="912" height="84" rx="14"/>
+    <text class="frame-t" x="40" y="298">DATA · 数据域</text>
+    <g>
+      <rect class="comp" x="80" y="308" width="180" height="42" rx="7" fill="var(--bg-db)" stroke="var(--c-db)"/><text class="ct" x="170" y="327">证书库</text><text class="cs" x="170" y="341">全生命周期</text>
+      <rect class="comp" x="390" y="308" width="170" height="42" rx="7" fill="var(--bg-store)" stroke="var(--c-store)"/><text class="ct" x="475" y="327">密钥库</text><text class="cs" x="475" y="341">不落地</text>
+      <rect class="comp" x="700" y="308" width="170" height="42" rx="7" fill="var(--bg-db)" stroke="var(--c-db)"/><text class="ct" x="785" y="327">审计日志</text><text class="cs" x="785" y="341">可追溯</text>
+    </g>
+
+    <!-- 集成域 -->
+    <rect class="frame" x="24" y="386" width="912" height="74" rx="14"/>
+    <text class="frame-t" x="40" y="406">INTEGRATION · 集成域</text>
+    <g>
+      <rect class="comp" x="80" y="414" width="180" height="38" rx="7" fill="var(--bg-sec)" stroke="var(--c-sec)"/><text class="ct" x="170" y="432">移动 CA</text><text class="cs" x="170" y="445">扫码标准</text>
+      <rect class="comp" x="390" y="414" width="170" height="38" rx="7" fill="var(--bg-store)" stroke="var(--c-store)"/><text class="ct" x="475" y="432">KMS 服务</text><text class="cs" x="475" y="445">合规对接</text>
+      <rect class="comp" x="700" y="414" width="180" height="38" rx="7" fill="var(--bg-sec)" stroke="var(--c-sec)"/><text class="ct" x="790" y="432">监管上报</text><text class="cs" x="790" y="445">核查</text>
+    </g>
+
+    <!-- 连线（带方向/协议） -->
+    <path class="edge sync" d="M170,134 V158"/><path class="arr sync" d="M164,158 h12 l-6,-7 z"/>
+    <path class="edge sync" d="M475,134 V158"/><path class="arr sync" d="M469,158 h12 l-6,-7 z"/>
+    <path class="edge sync" d="M785,134 V158"/><path class="arr sync" d="M779,158 h12 l-6,-7 z"/>
+    <path class="edge sync" d="M170,236 V278"/><path class="arr sync" d="M164,278 h12 l-6,-7 z"/>
+    <path class="edge sync" d="M380,236 V308"/><path class="arr sync" d="M374,308 h12 l-6,-7 z"/>
+    <path class="edge sync" d="M600,236 V308"/><path class="arr sync" d="M594,308 h12 l-6,-7 z"/>
+    <path class="edge sync" d="M815,236 V308"/><path class="arr sync" d="M809,308 h12 l-6,-7 z"/>
+    <path class="edge sync" d="M170,350 V386"/><path class="arr sync" d="M164,386 h12 l-6,-7 z"/>
+    <path class="edge sync" d="M475,350 V414"/><path class="arr sync" d="M469,414 h12 l-6,-7 z"/>
+    <path class="edge sync" d="M785,350 V414"/><path class="arr sync" d="M779,414 h12 l-6,-7 z"/>
+    <text class="lbl" x="200" y="150">HTTPS</text>
+    <text class="lbl" x="410" y="270">gRPC</text>
+    <text class="lbl" x="505" y="396">MQ</text>
+  </svg>
+  <div class="legend">
+    <span><i class="chip" style="background:var(--bg-compute);border:1px solid var(--c-compute)"></i>接入/计算</span>
+    <span><i class="chip" style="background:var(--bg-net);border:1px solid var(--c-net)"></i>业务</span>
+    <span><i class="chip" style="background:var(--bg-sec);border:1px solid var(--c-sec)"></i>安全/认证</span>
+    <span><i class="chip" style="background:var(--bg-db);border:1px solid var(--c-db)"></i>数据</span>
+    <span><i class="chip" style="background:var(--bg-store);border:1px solid var(--c-store)"></i>存储/密钥</span>
+    <span>实线=同步 · 虚线=异步</span>
+  </div>
+</body>
+</html>

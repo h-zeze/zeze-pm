@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8"/>
+<style>
+  :root{--accent:#1677FF;--accent-soft:#E8F0FF;--ink:#1F2733;--muted:#6B7280;--line:#E3E0DC;--surface:#F4F2F0;--bg:#FAF9F8;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Space Grotesk','Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:48px}
+  .title{font-size:22px;font-weight:700;letter-spacing:-.02em}
+  .sub{font-size:13px;color:var(--muted);margin-top:6px;margin-bottom:40px}
+  .wrap{display:flex;align-items:center;gap:48px;max-width:900px}
+  .lines{display:flex;flex-direction:column;gap:34px}
+  .biz{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:14px 18px;font-size:14px;font-weight:600;width:150px;text-align:center}
+  .hub{background:var(--accent-soft);border:2px solid var(--accent);border-radius:14px;padding:22px 26px;text-align:center;width:240px}
+  .hub .t{font-size:16px;font-weight:700;color:var(--accent)}
+  .hub .d{font-size:12px;color:var(--ink);margin-top:8px;line-height:1.6}
+  .hub .d span{display:block}
+  .cap{margin-top:36px;max-width:760px;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+  <div class="title">能力抽象模型</div>
+  <div class="sub">某 B 端产品能力平台 · 从 0 到 1 — 能力市场</div>
+  <div class="wrap">
+    <div class="lines">
+      <div class="biz">业务线 A</div>
+      <div class="biz">业务线 B</div>
+      <div class="biz">业务线 C</div>
+    </div>
+    <svg width="60" height="200"><line x1="0" y1="40" x2="60" y2="100" stroke="#1677FF" stroke-width="2" stroke-dasharray="5 5"/><line x1="0" y1="100" x2="60" y2="100" stroke="#1677FF" stroke-width="2" stroke-dasharray="5 5"/><line x1="0" y1="160" x2="60" y2="100" stroke="#1677FF" stroke-width="2" stroke-dasharray="5 5"/></svg>
+    <div class="hub">
+      <div class="t">能力市场</div>
+      <div class="d"><span>权限 · 审批 · 消息</span><span>抽象通用能力层</span><span>配置化接入 · 版本规范</span></div>
+    </div>
+  </div>
+  <div class="cap">共性能力（权限 / 审批 / 消息）收敛为平台级可复用能力，业务线从「各线自建」变为「平台取用」，启动周期显著缩短。</div>
+</body>
+</html>

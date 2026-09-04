@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方向 C · 案例研究读物（Notion 骨架）</title>
+<style>
+/* ============================================================
+   方向 C · 案例研究读物
+   参考骨架：references/od-design-systems/brands/notion
+   - 暖中性灰（带黄褐底调）：#f6f5f4 / #31302e / #615d59 / #a39e98
+   - 近黑文字 rgba(0,0,0,.95)，不用纯黑
+   - 耳语边框 1px rgba(0,0,0,.1)，多层极淡阴影（总透明度 <0.05）
+   - 排版优先：内容像一篇可读的深度案例，而非营销落地页
+   - accent 用科技蓝 #1677FF（替代 Notion Blue #0075de）
+   - 非对称栅格：左侧内容偏宽，右侧后台略窄且下沉（破网格）
+   字体：Plus Jakarta Sans（display + body 双用，不同字重区分）
+   ============================================================ */
+
+@font-face{font-family:'Plus Jakarta Sans';src:url('fonts/pjs-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Plus Jakarta Sans';src:url('fonts/pjs-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Plus Jakarta Sans';src:url('fonts/pjs-800.woff2') format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('fonts/sg-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('fonts/sg-500.woff2') format('woff2');font-weight:500;font-display:swap}
+
+:root{
+  --bg:#ffffff;
+  --surface:#f6f5f4;        /* 暖白 —— Notion 的分区底 */
+  --surface-2:#efedea;
+
+  --fg:rgba(0,0,0,.95);
+  --fg-2:#31302e;           /* 暖深灰 */
+  --muted:#615d59;          /* 暖灰 500 */
+  --meta:#a39e98;           /* 暖灰 300 */
+
+  --border:rgba(0,0,0,.1);        /* 耳语边框 */
+  --border-soft:rgba(0,0,0,.06);
+
+  --accent:#1677FF;
+  --accent-hover:#0f5ed6;
+  --accent-soft:rgba(22,119,255,.08);
+
+  --success:#1aae39;
+  --warn:#dd5b00;
+
+  --font-display:'Plus Jakarta Sans','Microsoft YaHei','Segoe UI',sans-serif;
+  --font-body:'Plus Jakarta Sans','Microsoft YaHei','Segoe UI',sans-serif;
+  --font-mono:'Space Grotesk',ui-monospace,Consolas,monospace;
+
+  --radius-sm:4px;
+  --radius-md:8px;
+  --radius-lg:12px;
+
+  /* 多层极淡阴影：感觉得到、看不出来 */
+  --elev:0 1px 2px rgba(0,0,0,.02),0 2px 4px rgba(0,0,0,.02),0 4px 8px rgba(0,0,0,.02);
+  --elev-2:0 2px 4px rgba(0,0,0,.02),0 6px 12px rgba(0,0,0,.03),0 14px 28px rgba(0,0,0,.04);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.6}
+.wrap{max-width:1160px;margin:0 auto;padding:0 36px}
+
+/* ── 导航 ─────────────────────────────────── */
+.nav{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--border-soft);
+}
+.nav-in{display:flex;align-items:center;gap:32px;height:64px}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:inherit}
+.brand-mark{font-family:var(--font-display);font-weight:800;font-size:21px;letter-spacing:-.04em;color:var(--fg)}
+.brand-role{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:.02em}
+.nav-links{display:flex;gap:26px;margin-left:auto}
+.nav-links a{
+  color:var(--muted);text-decoration:none;font-size:14.5px;font-weight:500;
+  position:relative;padding-bottom:3px;transition:color .18s;
+}
+.nav-links a::after{
+  content:'';position:absolute;left:0;right:0;bottom:0;height:1.5px;
+  background:var(--fg);transform:scaleX(0);transform-origin:left;transition:transform .2s ease-out;
+}
+.nav-links a:hover{color:var(--fg)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-links a.on{color:var(--fg)}
+.nav-links a.on::after{transform:scaleX(1);background:var(--accent)}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:14px;
+  border-radius:var(--radius-sm);border:1px solid transparent;padding:9px 16px;
+  cursor:pointer;text-decoration:none;transition:transform .15s ease-out,background .18s;
+}
+.btn-primary{background:var(--fg);color:#fff}
+.btn-primary:hover{background:#000;transform:translateY(-1px)}
+.btn-ghost{background:#fff;color:var(--fg);border-color:var(--border)}
+.btn-ghost:hover{background:var(--surface);transform:translateY(-1px)}
+
+/* ── Hero：非对称栅格 + 右列下沉（破网格） ──── */
+.hero{padding:92px 0 70px;background:linear-gradient(180deg,#fdfcfb 0%,#ffffff 60%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:70px;align-items:start}
+.hero-right{margin-top:44px}   /* ← 刻意下沉，制造非对称张力 */
+
+.kicker{
+  display:flex;align-items:center;gap:10px;margin-bottom:26px;
+}
+.kicker .line{width:32px;height:1.5px;background:var(--accent)}
+.kicker span{
+  font-family:var(--font-mono);font-size:11.5px;font-weight:500;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+}
+h1{
+  font-family:var(--font-display);font-weight:800;
+  font-size:clamp(40px,4.6vw,60px);line-height:1.08;letter-spacing:-.033em;color:var(--fg);
+}
+h1 .accent{
+  color:var(--accent);
+  /* 下划强调线 —— 编辑读物的语言，而非纯色块 */
+  box-shadow:inset 0 -.14em 0 var(--accent-soft);
+}
+.lede{
+  margin-top:26px;max-width:540px;font-size:17.5px;line-height:1.78;color:var(--muted);
+}
+.lede strong{color:var(--fg-2);font-weight:600}
+.cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+
+/* 能力标签：竖排两列 + 编号，读物的清单感 */
+.caps{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:44px;max-width:520px;border-top:1px solid var(--border-soft)}
+.cap{
+  display:flex;align-items:flex-start;gap:11px;padding:16px 18px 16px 0;
+  border-bottom:1px solid var(--border-soft);
+}
+.cap:nth-child(odd){padding-right:26px;border-right:1px solid var(--border-soft)}
+.cap:nth-child(even){padding-left:22px}
+.cap-n{
+  font-family:var(--font-mono);font-size:11px;color:var(--meta);
+  padding-top:3px;letter-spacing:.06em;flex:0 0 auto;
+}
+.cap-t{font-size:14.5px;font-weight:600;color:var(--fg-2)}
+.cap-d{font-size:12.5px;color:var(--meta);margin-top:2px;line-height:1.5}
+
+/* ── 后台：像文档里的插图（带图注） ────────── */
+.figure{position:relative}
+.fig-frame{
+  border:1px solid var(--border);border-radius:var(--radius-lg);
+  background:#fff;box-shadow:var(--elev-2);overflow:hidden;
+}
+.fig-top{
+  display:flex;align-items:center;gap:9px;padding:12px 15px;
+  background:var(--surface);border-bottom:1px solid var(--border-soft);
+}
+.fig-t{font-size:12.5px;font-weight:600;color:var(--fg-2)}
+.fig-tag{
+  margin-left:auto;font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--meta);border:1px solid var(--border-soft);
+  border-radius:999px;padding:2px 9px;background:#fff;
+}
+.fig-body{padding:17px}
+.fig-cap{
+  margin-top:12px;font-size:12.5px;color:var(--meta);line-height:1.6;
+  padding-left:12px;border-left:2px solid var(--border-soft);
+}
+
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--border-soft);border-radius:var(--radius-md);overflow:hidden}
+.kpi{padding:14px 15px;border-right:1px solid var(--border-soft)}
+.kpi:last-child{border-right:none}
+.kpi-l{font-size:11.5px;color:var(--meta);font-weight:500}
+.kpi-v{
+  font-family:var(--font-display);font-size:24px;font-weight:800;letter-spacing:-.035em;
+  margin-top:5px;color:var(--fg);font-variant-numeric:tabular-nums;
+}
+.kpi-d{font-family:var(--font-mono);font-size:10.5px;color:var(--success);margin-top:3px}
+
+.block{margin-top:14px;border:1px solid var(--border-soft);border-radius:var(--radius-md);padding:15px}
+.block-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.block-t{font-size:12.5px;font-weight:600;color:var(--fg-2)}
+.block-s{font-family:var(--font-mono);font-size:10.5px;color:var(--meta)}
+.block svg.chart{display:block;width:100%;height:66px}
+
+/* 流程：竖排时间线（读物式，非横条） */
+.tl{display:flex;flex-direction:column;gap:0}
+.tl-i{display:flex;gap:12px;padding:9px 0;position:relative}
+.tl-i:not(:last-child)::before{
+  content:'';position:absolute;left:9px;top:28px;bottom:-2px;width:1px;background:var(--border-soft);
+}
+.tl-d{
+  width:19px;height:19px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+  border:1px solid var(--border);background:#fff;color:var(--meta);margin-top:1px;
+}
+.tl-d svg{width:10px;height:10px}
+.tl-i.done .tl-d{background:var(--fg);border-color:var(--fg);color:#fff}
+.tl-i.now .tl-d{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.tl-t{font-size:13px;font-weight:600;color:var(--fg-2)}
+.tl-s{font-family:var(--font-mono);font-size:10.5px;color:var(--meta);margin-top:1px}
+.tl-badge{
+  margin-left:auto;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 8px;border-radius:999px;align-self:flex-start;margin-top:2px;
+}
+.b-ok{color:var(--success);background:rgba(26,174,57,.09)}
+.b-run{color:var(--accent);background:var(--accent-soft)}
+.b-wait{color:var(--meta);background:var(--surface-2)}
+
+/* ── 数据带：编辑式，无卡片，靠分隔线 ──────── */
+.stats{padding:66px 0 78px;background:var(--surface);border-top:1px solid var(--border-soft)}
+.stats-h{display:flex;align-items:baseline;gap:16px;margin-bottom:34px}
+.stats-h h2{
+  font-family:var(--font-display);font-size:22px;font-weight:800;letter-spacing:-.028em;color:var(--fg);
+}
+.stats-h p{font-size:13.5px;color:var(--muted)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.stat{padding-top:20px;border-top:2px solid var(--fg);transition:border-color .2s}
+.stat:hover{border-top-color:var(--accent)}
+.stat-ico{color:var(--muted);margin-bottom:14px;display:block}
+.stat-ico svg{width:18px;height:18px}
+.stat-v{
+  font-family:var(--font-display);font-size:42px;font-weight:800;letter-spacing:-.045em;
+  line-height:1;color:var(--fg);font-variant-numeric:tabular-nums;
+}
+.stat-l{font-size:14px;color:var(--muted);margin-top:12px;font-weight:500}
+.stat-x{font-size:12.5px;color:var(--meta);margin-top:6px;line-height:1.55}
+
+@media(max-width:1080px){
+  .hero-grid{grid-template-columns:1fr;gap:52px}
+  .hero-right{margin-top:0}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:28px 24px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#">
+      <span class="brand-mark">Z.</span>
+      <span class="brand-role">Product Manager</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#" class="on">首页</a>
+      <a href="#">关于我</a>
+      <a href="#">产品案例</a>
+      <a href="#">产品方法论</a>
+      <a href="#">产品能力</a>
+      <a href="#">联系方式</a>
+    </nav>
+    <a class="btn btn-ghost" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      下载简历
+    </a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker"><span class="line"></span><span>企业级 B 端 · 数字签署 · 身份认证</span></div>
+      <h1>复杂业务场景下的<br><span class="accent">产品设计者</span></h1>
+      <p class="lede">
+        专注企业级 B 端产品、数字签署、身份认证领域。<br>
+        从<strong>业务洞察</strong>到<strong>产品落地</strong>，打造安全可靠、可规模化的软件产品。
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#">查看我的作品
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#">了解我</a>
+      </div>
+
+      <div class="caps">
+        <div class="cap">
+          <span class="cap-n">01</span>
+          <div><div class="cap-t">安全合规</div><div class="cap-d">法规约束下的产品边界设计</div></div>
+        </div>
+        <div class="cap">
+          <span class="cap-n">02</span>
+          <div><div class="cap-t">业务驱动</div><div class="cap-d">从业务战略推导产品路线</div></div>
+        </div>
+        <div class="cap">
+          <span class="cap-n">03</span>
+          <div><div class="cap-t">数据决策</div><div class="cap-d">以指标验证产品假设</div></div>
+        </div>
+        <div class="cap">
+          <span class="cap-n">04</span>
+          <div><div class="cap-t">高效落地</div><div class="cap-d">跨团队推动高质量交付</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 后台"插图"：带图注，像案例文档里的配图 -->
+    <div class="hero-right">
+      <figure class="figure">
+        <div class="fig-frame">
+          <div class="fig-top">
+            <span class="fig-t">企业签署平台 · 运营看板</span>
+            <span class="fig-tag">示意界面</span>
+          </div>
+          <div class="fig-body">
+            <div class="kpis">
+              <div class="kpi"><div class="kpi-l">签署任务</div><div class="kpi-v">1,284</div><div class="kpi-d">↑ 12.4%</div></div>
+              <div class="kpi"><div class="kpi-l">有效证书</div><div class="kpi-v">8,631</div><div class="kpi-d">↑ 3.1%</div></div>
+              <div class="kpi"><div class="kpi-l">成功率</div><div class="kpi-v">99.2%</div><div class="kpi-d">↑ 0.4%</div></div>
+            </div>
+
+            <div class="block">
+              <div class="block-h"><span class="block-t">签署量趋势</span><span class="block-s">近 14 日</span></div>
+              <svg class="chart" viewBox="0 0 320 66" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="gC" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1677FF" stop-opacity=".16"/>
+                    <stop offset="100%" stop-color="#1677FF" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <line x1="0" y1="22" x2="320" y2="22" stroke="rgba(0,0,0,.05)"/>
+                <line x1="0" y1="44" x2="320" y2="44" stroke="rgba(0,0,0,.05)"/>
+                <path d="M0,52 L27,46 L53,49 L80,38 L107,42 L133,31 L160,35 L187,24 L213,28 L240,18 L267,22 L293,13 L320,9 L320,66 L0,66 Z" fill="url(#gC)"/>
+                <path d="M0,52 L27,46 L53,49 L80,38 L107,42 L133,31 L160,35 L187,24 L213,28 L240,18 L267,22 L293,13 L320,9"
+                      fill="none" stroke="#1677FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <div class="block">
+              <div class="block-h"><span class="block-t">签署流程节点</span><span class="block-s">TASK #48213</span></div>
+              <div class="tl">
+                <div class="tl-i done">
+                  <div class="tl-d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                  <div><div class="tl-t">发起签署</div><div class="tl-s">10:24 · 企业管理员</div></div>
+                  <span class="tl-badge b-ok">完成</span>
+                </div>
+                <div class="tl-i done">
+                  <div class="tl-d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                  <div><div class="tl-t">实名认证 · 四要素</div><div class="tl-s">10:26 · 已核验</div></div>
+                  <span class="tl-badge b-ok">通过</span>
+                </div>
+                <div class="tl-i now">
+                  <div class="tl-d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+                  <div><div class="tl-t">签署中 · CA 证书调用</div><div class="tl-s">进行中 · 3 / 5 位签署人</div></div>
+                  <span class="tl-badge b-run">进行中</span>
+                </div>
+                <div class="tl-i">
+                  <div class="tl-d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+                  <div><div class="tl-t">存证归档</div><div class="tl-s">待触发</div></div>
+                  <span class="tl-badge b-wait">等待</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="fig-cap">
+          图：企业签署平台运营看板 —— 签署任务、证书数量、认证状态与流程节点在同一视图内可追溯。数据为示意。
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-h">
+      <h2>交付记录</h2>
+      <p>截至目前的产品与项目沉淀</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat">
+        <span class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+        <div class="stat-v">10+</div>
+        <div class="stat-l">产品模块设计</div>
+        <div class="stat-x">从签署引擎到证书体系的模块划分</div>
+      </div>
+      <div class="stat">
+        <span class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span>
+        <div class="stat-v">3+</div>
+        <div class="stat-l">行业场景覆盖</div>
+        <div class="stat-x">医疗、通用行业与私有化部署场景</div>
+      </div>
+      <div class="stat">
+        <span class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg></span>
+        <div class="stat-v">20+</div>
+        <div class="stat-l">版本迭代</div>
+        <div class="stat-x">需求到上线的完整闭环推动</div>
+      </div>
+      <div class="stat">
+        <span class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <div class="stat-v">30+</div>
+        <div class="stat-l">客户项目交付</div>
+        <div class="stat-x">跨团队协作下的落地与验收</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

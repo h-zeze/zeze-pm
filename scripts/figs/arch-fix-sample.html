@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8"/>
+<style>
+  :root{
+    --bg:#FBFAF9; --frame:#F1F4F9; --muted:#6B7280; --ink:#1F2733;
+    --accent:#1677FF; --c-net:#8B5CF6; --c-sec:#15A05A; --c-db:#06B6D4; --c-store:#F59E0B;
+    --b-compute:#EAF1FF; --b-net:#F3EEFE; --b-sec:#E7F7EE; --b-db:#E2F7FB; --b-store:#FEF3E2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Plus Jakarta Sans','Space Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:34px 40px;-webkit-font-smoothing:antialiased}
+  .ttl{font-size:17px;font-weight:700;font-family:'Space Grotesk',sans-serif;letter-spacing:-.01em}
+  .sub{font-size:11.5px;color:var(--muted);margin-top:4px;margin-bottom:14px}
+  svg{display:block;width:100%;max-width:960px;height:auto;font-family:'Plus Jakarta Sans',sans-serif}
+  .frame{fill:var(--frame);stroke:#D8DEE8;stroke-width:1.3;stroke-dasharray:5 4}
+  .frame-t{fill:var(--muted);font-size:11.5px;font-weight:700;font-family:'Space Grotesk';letter-spacing:.04em}
+  .node{stroke-width:1.6}
+  .ct{fill:var(--ink);font-size:12.5px;font-weight:700;text-anchor:middle}
+  .cs{fill:var(--muted);font-size:9.5px;text-anchor:middle;font-family:'Space Grotesk'}
+  .edge{fill:none;stroke-width:1.8}
+  .lbl{fill:var(--muted);font-size:9px;font-weight:700;font-family:'Space Grotesk'}
+  .legend{margin-top:14px;display:flex;flex-wrap:wrap;gap:9px 16px;font-size:10px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .chip{width:11px;height:11px;border-radius:3px}
+</style>
+</head>
+<body>
+  <div class="ttl">统一合规签署底座 · 系统架构</div>
+  <div class="sub">某数字签署平台 · 合规化改造 — 大厂架构图 · 细节修正版</div>
+  <svg viewBox="0 0 960 470">
+    <defs>
+      <!-- 箭头 marker：与线同色、大小随线宽、方向随路径 -->
+      <marker id="a-blue" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+        <path d="M0,0 L9,4.5 L0,9 Z" fill="#1677FF"/></marker>
+      <marker id="a-grey" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+        <path d="M0,0 L9,4.5 L0,9 Z" fill="#94A3B8"/></marker>
+    </defs>
+
+    <!-- 域框 -->
+    <rect class="frame" x="24" y="54" width="912" height="80" rx="13"/>
+    <text class="frame-t" x="40" y="72">CLIENT · 接入域</text>
+    <rect class="frame" x="24" y="150" width="912" height="96" rx="13"/>
+    <text class="frame-t" x="40" y="168">BUSINESS · 业务域</text>
+    <rect class="frame" x="24" y="262" width="912" height="84" rx="13"/>
+    <text class="frame-t" x="40" y="280">DATA · 数据域</text>
+    <rect class="frame" x="24" y="362" width="912" height="74" rx="13"/>
+    <text class="frame-t" x="40" y="380">INTEGRATION · 集成域</text>
+
+    <!-- 接入域节点 (y=74, h=40) -->
+    <g>
+      <rect class="node" x="80" y="74" width="180" height="40" rx="7" fill="var(--b-compute)" stroke="var(--accent)"/><text class="ct" x="170" y="92">统一签署门户</text><text class="cs" x="170" y="106">Web/H5</text>
+      <rect class="node" x="390" y="74" width="170" height="40" rx="7" fill="var(--b-compute)" stroke="var(--accent)"/><text class="ct" x="475" y="92">移动签署 H5</text><text class="cs" x="475" y="106">扫码即签</text>
+      <rect class="node" x="700" y="74" width="170" height="40" rx="7" fill="var(--b-compute)" stroke="var(--accent)"/><text class="ct" x="785" y="92">APP 原生</text><text class="cs" x="785" y="106">SDK</text>
+    </g>
+    <!-- 业务域节点 (y=170, h=46) -->
+    <g>
+      <rect class="node" x="80" y="170" width="180" height="46" rx="7" fill="var(--b-net)" stroke="var(--c-net)"/><text class="ct" x="170" y="190">统一状态机</text><text class="cs" x="170" y="205">合规拦截</text>
+      <rect class="node" x="300" y="170" width="160" height="46" rx="7" fill="var(--b-sec)" stroke="var(--c-sec)"/><text class="ct" x="380" y="190">身份核验</text><text class="cs" x="380" y="205">实名+意愿</text>
+      <rect class="node" x="520" y="170" width="160" height="46" rx="7" fill="var(--b-net)" stroke="var(--c-net)"/><text class="ct" x="600" y="190">签署引擎</text><text class="cs" x="600" y="205">多版本</text>
+      <rect class="node" x="740" y="170" width="150" height="46" rx="7" fill="var(--b-sec)" stroke="var(--c-sec)"/><text class="ct" x="815" y="190">意愿确认</text><text class="cs" x="815" y="205">强制</text>
+    </g>
+    <!-- 数据域节点 (y=278, h=42) -->
+    <g>
+      <rect class="node" x="80" y="278" width="180" height="42" rx="7" fill="var(--b-db)" stroke="var(--c-db)"/><text class="ct" x="170" y="297">证书库</text><text class="cs" x="170" y="311">全生命周期</text>
+      <rect class="node" x="390" y="278" width="170" height="42" rx="7" fill="var(--b-store)" stroke="var(--c-store)"/><text class="ct" x="475" y="297">密钥库</text><text class="cs" x="475" y="311">不落地</text>
+      <rect class="node" x="700" y="278" width="170" height="42" rx="7" fill="var(--b-db)" stroke="var(--c-db)"/><text class="ct" x="785" y="297">审计日志</text><text class="cs" x="785" y="311">可追溯</text>
+    </g>
+    <!-- 集成域节点 (y=378, h=38) -->
+    <g>
+      <rect class="node" x="80" y="378" width="180" height="38" rx="7" fill="var(--b-sec)" stroke="var(--c-sec)"/><text class="ct" x="170" y="396">移动 CA</text><text class="cs" x="170" y="409">扫码标准</text>
+      <rect class="node" x="390" y="378" width="170" height="38" rx="7" fill="var(--b-store)" stroke="var(--c-store)"/><text class="ct" x="475" y="396">KMS 服务</text><text class="cs" x="475" y="409">合规对接</text>
+      <rect class="node" x="700" y="378" width="180" height="38" rx="7" fill="var(--b-sec)" stroke="var(--c-sec)"/><text class="ct" x="790" y="396">监管上报</text><text class="cs" x="790" y="409">核查</text>
+    </g>
+
+    <!-- 连线：精确端点 + marker 箭头 + 同色 -->
+    <!-- 接入 -> 业务 -->
+    <path class="edge" stroke="var(--accent)" marker-end="url(#a-blue)" d="M170,114 V150"/>
+    <path class="edge" stroke="var(--accent)" marker-end="url(#a-blue)" d="M475,114 V150"/>
+    <path class="edge" stroke="var(--accent)" marker-end="url(#a-blue)" d="M785,114 V150"/>
+    <!-- 业务 -> 数据 -->
+    <path class="edge" stroke="#94A3B8" marker-end="url(#a-grey)" d="M170,216 V262"/>
+    <path class="edge" stroke="#94A3B8" marker-end="url(#a-grey)" d="M380,216 V278"/>
+    <path class="edge" stroke="#94A3B8" marker-end="url(#a-grey)" d="M600,216 V278"/>
+    <path class="edge" stroke="#94A3B8" marker-end="url(#a-grey)" d="M815,216 V278"/>
+    <!-- 数据 -> 集成 -->
+    <path class="edge" stroke="#94A3B8" marker-end="url(#a-grey)" d="M170,320 V362"/>
+    <path class="edge" stroke="#94A3B8" marker-end="url(#a-grey)" d="M475,320 V378"/>
+    <path class="edge" stroke="#94A3B8" marker-end="url(#a-grey)" d="M785,320 V378"/>
+
+    <!-- 协议标签（放在线中点留白处） -->
+    <text class="lbl" x="182" y="136">HTTPS</text>
+    <text class="lbl" x="487" y="136">HTTPS</text>
+    <text class="lbl" x="192" y="244">gRPC</text>
+    <text class="lbl" x="510" y="356">MQ</text>
+  </svg>
+  <div class="legend">
+    <span><i class="chip" style="background:var(--b-compute);border:1px solid var(--accent)"></i>接入</span>
+    <span><i class="chip" style="background:var(--b-net);border:1px solid var(--c-net)"></i>业务</span>
+    <span><i class="chip" style="background:var(--b-sec);border:1px solid var(--c-sec)"></i>安全</span>
+    <span><i class="chip" style="background:var(--b-db);border:1px solid var(--c-db)"></i>数据</span>
+    <span><i class="chip" style="background:var(--b-store);border:1px solid var(--c-store)"></i>存储</span>
+  </div>
+</body></html>

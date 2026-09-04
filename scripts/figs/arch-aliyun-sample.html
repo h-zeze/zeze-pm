@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8"/>
+<style>
+  :root{--ink:#1F2733;--muted:#7A8290;--line:#D8DEE8;--accent:#1677FF;--bg:#FBFAF9;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Plus Jakarta Sans','PingFang SC',system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:34px 40px;-webkit-font-smoothing:antialiased}
+  .ttl{font-size:17px;font-weight:700;letter-spacing:-.01em}
+  .sub{font-size:11.5px;color:var(--muted);margin-top:4px;margin-bottom:22px}
+  svg{display:block;width:100%;max-width:960px;height:auto}
+  .node{fill:#fff;stroke:var(--line);stroke-width:1.5}
+  .node.acc{stroke:var(--accent);stroke-width:2}
+  .t{fill:var(--ink);font-size:13px;font-weight:700;text-anchor:middle}
+  .s{fill:var(--muted);font-size:9.5px;text-anchor:middle}
+  .edge{fill:none;stroke:var(--line);stroke-width:1.6}
+  .edge.acc{stroke:var(--accent);stroke-width:2}
+  .arr{fill:#9AA4B2}
+  .arr.acc{fill:var(--accent)}
+  .grp{fill:none;stroke:var(--line);stroke-width:1.3;stroke-dasharray:4 4}
+  .grp-t{fill:var(--muted);font-size:11px;font-weight:700;letter-spacing:.05em}
+  .legend{margin-top:18px;font-size:10.5px;color:var(--muted);display:flex;gap:18px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:13px;height:10px;border:1.5px solid var(--line);background:#fff}
+  .sw.acc{border-color:var(--accent)}
+</style>
+</head>
+<body>
+  <div class="ttl">统一合规签署底座 · 架构总览</div>
+  <div class="sub">某数字签署平台 · 合规化改造 — 阿里云扁平链路风</div>
+  <svg viewBox="0 0 960 430">
+    <!-- 链路泳道（横向三阶） -->
+    <rect class="grp" x="24" y="60" width="912" height="96" rx="10"/>
+    <text class="grp-t" x="40" y="80">接入层 · ACCESS</text>
+    <g>
+      <rect class="node" x="70" y="92" width="180" height="50" rx="6"/><text class="t" x="160" y="113">签署门户</text><text class="s" x="160" y="128">Web/H5</text>
+      <rect class="node" x="390" y="92" width="170" height="50" rx="6"/><text class="t" x="475" y="113">移动 H5</text><text class="s" x="475" y="128">扫码签</text>
+      <rect class="node" x="700" y="92" width="170" height="50" rx="6"/><text class="t" x="785" y="113">APP</text><text class="s" x="785" y="128">SDK</text>
+    </g>
+    <rect class="grp" x="24" y="176" width="912" height="96" rx="10"/>
+    <text class="grp-t" x="40" y="196">业务层 · LOGIC</text>
+    <g>
+      <rect class="node acc" x="70" y="208" width="180" height="50" rx="6"/><text class="t" x="160" y="229">统一状态机</text><text class="s" x="160" y="244">合规 gate</text>
+      <rect class="node" x="300" y="208" width="160" height="50" rx="6"/><text class="t" x="380" y="229">身份核验</text><text class="s" x="380" y="244">实名</text>
+      <rect class="node" x="520" y="208" width="160" height="50" rx="6"/><text class="t" x="600" y="229">签署引擎</text><text class="s" x="600" y="244">多版本</text>
+      <rect class="node acc" x="740" y="208" width="156" height="50" rx="6"/><text class="t" x="818" y="229">意愿确认</text><text class="s" x="818" y="244">强制</text>
+    </g>
+    <rect class="grp" x="24" y="292" width="912" height="96" rx="10"/>
+    <text class="grp-t" x="40" y="312">数据/集成层 · DATA</text>
+    <g>
+      <rect class="node" x="70" y="324" width="180" height="50" rx="6"/><text class="t" x="160" y="345">证书/密钥</text><text class="s" x="160" y="360">不落地</text>
+      <rect class="node" x="390" y="324" width="170" height="50" rx="6"/><text class="t" x="475" y="345">审计日志</text><text class="s" x="475" y="360">可追溯</text>
+      <rect class="node" x="700" y="324" width="170" height="50" rx="6"/><text class="t" x="785" y="345">CA/KMS</text><text class="s" x="785" y="360">合规对接</text>
+    </g>
+    <!-- 纵向链路（贯穿三层） -->
+    <path class="edge acc" d="M160,142 V176"/><path class="arr acc" d="M154,176 h12 l-6,-7 z"/>
+    <path class="edge acc" d="M475,142 V176"/><path class="arr acc" d="M469,176 h12 l-6,-7 z"/>
+    <path class="edge acc" d="M785,142 V176"/><path class="arr acc" d="M779,176 h12 l-6,-7 z"/>
+    <path class="edge" d="M160,258 V292"/><path class="arr" d="M154,292 h12 l-6,-7 z"/>
+    <path class="edge" d="M380,258 V324"/><path class="arr" d="M374,324 h12 l-6,-7 z"/>
+    <path class="edge" d="M600,258 V324"/><path class="arr" d="M594,324 h12 l-6,-7 z"/>
+    <path class="edge" d="M818,258 V324"/><path class="arr" d="M812,324 h12 l-6,-7 z"/>
+  </svg>
+  <div class="legend"><span><i class="sw acc"></i>合规关键</span><span><i class="sw"></i>普通能力</span><span>↓ 调用链</span></div>
+</body></html>

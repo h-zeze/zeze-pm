@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8"/>
+<style>
+  :root{--ink:#22303F;--muted:#5C6B7A;--line:#8FA0B3;--accent:#1677FF;--grid:#E9EDF3;--bg:#FBFAF9;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Space Grotesk',ui-monospace,'SF Mono',monospace;background:var(--bg);color:var(--ink);padding:34px 40px;-webkit-font-smoothing:antialiased}
+  .ttl{font-size:16px;font-weight:700;letter-spacing:.02em}
+  .sub{font-size:11px;color:var(--muted);margin-top:4px;margin-bottom:16px;letter-spacing:.04em}
+  svg{display:block;width:100%;max-width:960px;height:auto}
+  .g{stroke:var(--grid);stroke-width:1}
+  .node{fill:#fff;stroke:var(--line);stroke-width:1.4}
+  .node.acc{stroke:var(--accent);stroke-width:2}
+  .t{fill:var(--ink);font-size:12px;font-weight:700;text-anchor:middle;font-family:'Space Grotesk'}
+  .s{fill:var(--muted);font-size:9px;text-anchor:middle;font-family:'Space Grotesk';letter-spacing:.03em}
+  .edge{fill:none;stroke:var(--line);stroke-width:1.4}
+  .edge.acc{stroke:var(--accent);stroke-width:1.8}
+  .arr{fill:var(--line)}
+  .arr.acc{fill:var(--accent)}
+  .box{fill:none;stroke:var(--line);stroke-width:1.1;stroke-dasharray:3 4}
+  .box-t{fill:var(--muted);font-size:10px;font-weight:700;letter-spacing:.1em;font-family:'Space Grotesk'}
+  .legend{margin-top:16px;font-size:10px;color:var(--muted);font-family:'Space Grotesk';letter-spacing:.05em;display:flex;gap:18px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:12px;height:9px;border:1.3px solid var(--line);background:#fff}
+  .sw.acc{border-color:var(--accent)}
+</style>
+</head>
+<body>
+  <div class="ttl">SIGN-PLATFORM / COMPLIANCE-BASE</div>
+  <div class="sub">SYSTEM TOPOLOGY · draft v2.3 · monochrome</div>
+  <svg viewBox="0 0 960 440">
+    <defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path class="g" d="M22 0H0V22"/></pattern></defs>
+    <rect x="0" y="0" width="960" height="440" fill="url(#grid)" opacity=".55"/>
+    <!-- 分组框 -->
+    <rect class="box" x="24" y="58" width="912" height="92"/><text class="box-t" x="36" y="76">[ ACCESS ]</text>
+    <rect class="box" x="24" y="166" width="912" height="100"/><text class="box-t" x="36" y="184">[ BUSINESS ]</text>
+    <rect class="box" x="24" y="282" width="912" height="106"/><text class="box-t" x="36" y="300">[ DATA / INTEGRATION ]</text>
+    <g>
+      <rect class="node" x="80" y="86" width="190" height="46"/><text class="t" x="175" y="107">portal</text><text class="s" x="175" y="121">web/h5</text>
+      <rect class="node" x="390" y="86" width="170" height="46"/><text class="t" x="475" y="107">h5-sign</text><text class="s" x="475" y="121">qr</text>
+      <rect class="node" x="700" y="86" width="160" height="46"/><text class="t" x="780" y="107">app-sdk</text><text class="s" x="780" y="121">native</text>
+    </g>
+    <g>
+      <rect class="node acc" x="80" y="194" width="190" height="46"/><text class="t" x="175" y="215">state-mc</text><text class="s" x="175" y="229">gate</text>
+      <rect class="node" x="300" y="194" width="160" height="46"/><text class="t" x="380" y="215">identity</text><text class="s" x="380" y="229">realname</text>
+      <rect class="node" x="520" y="194" width="160" height="46"/><text class="t" x="600" y="215">sign-eng</text><text class="s" x="600" y="229">multi</text>
+      <rect class="node acc" x="740" y="194" width="156" height="46"/><text class="t" x="818" y="215">consent</text><text class="s" x="818" y="229">force</text>
+    </g>
+    <g>
+      <rect class="node" x="80" y="306" width="190" height="46"/><text class="t" x="175" y="327">cert/key</text><text class="s" x="175" y="341">no-local</text>
+      <rect class="node" x="390" y="306" width="170" height="46"/><text class="t" x="475" y="327">audit-log</text><text class="s" x="475" y="341">trace</text>
+      <rect class="node" x="700" y="306" width="160" height="46"/><text class="t" x="780" y="327">ca/kms</text><text class="s" x="780" y="341">compliance</text>
+    </g>
+    <!-- 连线 -->
+    <path class="edge acc" d="M175,132 V166"/><path class="arr acc" d="M169,166 h12 l-6,-7 z"/>
+    <path class="edge acc" d="M475,132 V166"/><path class="arr acc" d="M469,166 h12 l-6,-7 z"/>
+    <path class="edge acc" d="M780,132 V166"/><path class="arr acc" d="M774,166 h12 l-6,-7 z"/>
+    <path class="edge" d="M175,240 V282"/><path class="arr" d="M169,282 h12 l-6,-7 z"/>
+    <path class="edge" d="M380,240 V306"/><path class="arr" d="M374,306 h12 l-6,-7 z"/>
+    <path class="edge" d="M600,240 V306"/><path class="arr" d="M594,306 h12 l-6,-7 z"/>
+    <path class="edge" d="M818,240 V306"/><path class="arr" d="M812,306 h12 l-6,-7 z"/>
+  </svg>
+  <div class="legend"><span><i class="sw acc"></i>compliance-critical</span><span><i class="sw"></i>node</span><span>↓ invoke</span></div>
+</body></html>

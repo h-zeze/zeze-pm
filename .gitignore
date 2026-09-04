@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+.env*.local
+.DS_Store
+
+# 原型/验证产物不进交付
+prototypes/node_modules/
+prototypes/shots/

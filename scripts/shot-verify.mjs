@@ -1,0 +1,11 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', args: ['--no-sandbox'] });
+const p = await b.newPage({ viewport: { width: 1440, height: 1100 } });
+await p.goto('http://localhost:5300/', { waitUntil: 'domcontentloaded' });
+await p.waitForTimeout(3500);
+await p.screenshot({ path: 'scripts/verify-home.png', fullPage: false });
+await p.goto('http://localhost:5300/cases/case-1', { waitUntil: 'domcontentloaded' });
+await p.waitForTimeout(3500);
+await p.screenshot({ path: 'scripts/verify-case.png', fullPage: true });
+await b.close();
+console.log('shots saved');

@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 自定义滚动条 —— 全局细滚动条，case 画廊与正文通用 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(22, 119, 255, 0.18);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(22, 119, 255, 0.35);
+}
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(22, 119, 255, 0.18) transparent;
+}
+
+/* ============================================================
+   全局样式 —— 方向 B+ · 工程精密 · 暖化版
+   字体自托管（public/fonts/），不走任何外部 CDN
+   ============================================================ */
+
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/fonts/sg-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/fonts/sg-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/fonts/sg-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/fonts/pjs-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/fonts/pjs-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/fonts/pjs-800.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-display: 'Space Grotesk';
+  --font-body: 'Plus Jakarta Sans';
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    /* 不用全局 smooth：避免路由切换/进详情页时浏览器平滑回滚造成"上滑弹跳"。
+       目录跳转的平滑由 JS (scrollTo behavior:smooth) 单独负责。 */
+    scroll-behavior: auto;
+    /* 锚点跳转时给 sticky 导航留出空间（若后续有 sticky 顶栏再调） */
+    scroll-padding-top: 24px;
+  }
+
+  body {
+    @apply bg-bg text-fg font-body;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* 键盘用户可见焦点环（skill §6 无障碍基线） */
+  :focus-visible {
+    outline: 2px solid theme('colors.accent.DEFAULT');
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* 数字统一用表格数字，避免跳动 */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* 页面主容器 */
+  .shell {
+    @apply mx-auto w-full max-w-shell px-8;
+  }
+
+  /* 章节标签条：MONO + ALL CAPS + 正字距（skill 强制） */
+  .strip-label {
+    @apply font-mono text-[11px] font-medium uppercase tracking-caps text-meta;
+  }
+
+  /* 按钮 */
+  .btn {
+    @apply inline-flex min-h-[44px] items-center gap-[7px] rounded-sm border border-transparent
+           px-4 text-sm font-semibold no-underline
+           transition-[transform,background-color,box-shadow,border-color] duration-200 ease-out;
+  }
+  .btn-primary {
+    @apply bg-accent text-white shadow-e1;
+  }
+  .btn-primary:hover {
+    @apply -translate-y-px bg-accent-hover shadow-e2;
+  }
+  .btn-ghost {
+    @apply border-line bg-white text-fg shadow-e1;
+  }
+  .btn-ghost:hover {
+    @apply -translate-y-px bg-surface shadow-e2;
+  }
+
+  /* 卡片 */
+  .card {
+    @apply rounded-lg border border-line-soft bg-white shadow-e1;
+  }
+  .card-lift {
+    @apply transition-[transform,box-shadow] duration-200 ease-out;
+  }
+  .card-lift:hover {
+    @apply -translate-y-[3px] shadow-e2;
+  }
+
+  /* 案例详情页：左侧目录 sticky 常驻 */
+  .case-aside {
+    position: sticky;
+    top: 24px; /* 案例页已无全局 Header，贴顶留白即可 */
+    align-self: start; /* 关键：grid item 不被 stretch，sticky 才能附着 */
+  }
+  /* 案例详情页移动端底部悬浮栏（规范五·5：md 以下显示） */
+  .case-tabbar {
+    @apply fixed inset-x-0 bottom-0 z-40 flex items-center justify-around border-t border-line-soft bg-white/95 px-2 py-2 backdrop-blur;
+    @apply lg:hidden;
+  }
+  .case-tabbar button {
+    @apply flex h-9 min-w-[36px] items-center justify-center rounded-md font-mono text-[12px] font-semibold text-meta no-underline transition-colors;
+  }
+  .case-tabbar button.on {
+    @apply bg-accent-soft text-accent;
+  }
+  /* 移动端给底部悬浮栏留出空间 */
+  @media (max-width: 1023px) {
+    .case-tabbar { @apply block; }
+    article.shell { @apply pb-24; }
+  }
+  @media (min-width: 1024px) {
+    .case-tabbar { @apply hidden; }
+  }
+}
+
+/* 尊重系统的减少动效偏好（skill §2.5 强制） */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
