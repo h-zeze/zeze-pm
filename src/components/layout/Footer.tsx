@@ -35,11 +35,10 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
           <div>
             <h2 className="font-display text-[26px] font-bold tracking-display text-fg">
-              聊聊 B 端产品的落地问题
+              期待与您的进一步探讨
             </h2>
             <p className="mt-3 max-w-md text-[15px] leading-relaxed text-muted">
-              如果你正在做数字签署、身份认证或其他企业级复杂系统，
-              欢迎交流业务抽象与产品架构上的具体问题。
+              如果您对我的经历感兴趣，欢迎通过您获取到本网站的渠道与我联系。
             </p>
           </div>
 
