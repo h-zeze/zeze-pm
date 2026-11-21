@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>扫码了解</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  display:flex; justify-content:center; align-items:center;
+  min-height:100vh; background:#f5f5f5;
+  font-family: -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+.card {
+  background:#fff; border-radius:12px; padding:48px 40px; text-align:center;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+}
+.title {
+  font-size:20px; font-weight:600; color:#1a1a1a;
+  letter-spacing:1px;
+}
+.sub {
+  font-size:13px; color:#888; margin-top:8px;
+}
+.qr {
+  margin-top:28px;
+}
+.qr img {
+  width:180px; height:180px;
+}
+.footer {
+  margin-top:20px; font-size:11px; color:#aaa;
+}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="title">欢迎扫码了解我的项目经历</div>
+  <div class="sub">4 年 B 端产品经理 · SaaS 平台 · 合规体系 · 计费设计</div>
+  <div class="qr">
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=360x360&data=https://zeze-pm.pages.dev/" alt="二维码">
+  </div>
+  <div class="footer">zeze-pm.pages.dev</div>
+</div>
+</body>
+</html>

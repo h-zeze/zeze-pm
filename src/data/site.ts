@@ -31,16 +31,16 @@ export const site = {
   logoFull: 'ZEZE-PM',
   role: '',
 
-  /** 待填：真实姓名 */
+  /** 对外展示名（线上统一用「泽泽」，简历用真名） */
   name: '泽泽',
 
-  title: 'B 端 SaaS 产品设计者',
+  title: 'B 端 SaaS 产品经理',
   titlePlain: 'B 端 SaaS',
-  titleAccent: '产品设计者',
+  titleAccent: '产品经理',
 
-  tagline: '3 年 B 端产品经验，主攻 SaaS 平台、合规体系与计费设计。',
+  tagline: '4 年 B 端产品经验，主攻 SaaS 平台、合规体系与计费设计。',
   intro:
-    '主导 SaaS 签约平台、数据中台、等保合规与计费体系的产品设计，逐版本推进迭代，累计服务 2000+ 企业客户。',
+    '主导电子签署 SaaS 平台与计费体系的产品设计，参与省级数据中台建设，逐版本推进迭代，平台累计入驻企业 2000+。',
 
   domains: 'SaaS 平台 / 合规体系 / 计费设计',
 

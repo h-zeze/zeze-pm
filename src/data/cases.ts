@@ -1,22 +1,17 @@
 /**
- * 精选案例数据 —— 真实项目（2026-09 用户确认版）+ 预留位
+ * 精选案例数据 —— 真实项目（2026-09 用户确认版）
  *
  * 案例与项目对应：
  *   case-1 → SAAS签约平台（电子签署 + SaaS 计费）
  *   case-2 → 手写签名系统（医疗场景 + AI 笔迹识别）
  *   case-3 → 业务受理平台（数据中台 + 审核流转 + AI 预审）
  *   case-4 → 智慧双录面签系统（公积金/金融面签 + 音视频双录）
- *   case-5 → 预留（待用户填充）
  *
  * 脱敏：不出现真实产品名、客户名、技术代号；
  * 叙事统一为「合规改造 / 监管整改要求」。
  *
- * 占位机制：预留案例 title 用 ph() 标记，组件渲染虚线框。
- *
  * 产品查看 tab：每个案例新增 productView 字段，包含终端截图+描述。
  */
-import { ph } from '@/data/site';
-
 export interface CaseFigure {
   title: string;
   desc: string;
@@ -56,13 +51,13 @@ export const caseStudies: readonly CaseStudy[] = [
     slug: 'case-1',
     title: '某 SaaS 签约平台 · 电子签署与计费体系',
     domain: '电子签署 · SaaS · 企业级',
-    year: '2023',
+    year: '2023 — 至今',
     summary:
       '面向企业提供电子合同签署、政务行业提供签章加解密等服务，' +
       '累计接入 30+ 项目，管理后台、门户端、微信小程序和 APP 四个终端协同。',
     tags: ['电子签署', 'SaaS 计费', '多终端'],
     cover: '/images/case1-cover.png',
-    overview: { role: '产品经理', team: '研发 + 售前 + 法务', period: '2023.06 — 至今' },
+    overview: { role: '产品经理', team: '研发 + 售前 + 法务', period: '2023.05 — 至今' },
     blocks: [
       {
         no: '01',
@@ -80,7 +75,7 @@ export const caseStudies: readonly CaseStudy[] = [
       {
         no: '02',
         title: '核心模块',
-        claim: '负责平台核心功能的产品设计：实名认证、电子签章、订单体系、扫码服务等模块。',
+        claim: '负责平台核心功能的产品设计：实名认证、电子签章、订单体系、扫码服务与超管后台计费配置等模块。',
         detail:
           '梳理数字证书与密码服务的产品逻辑，将合规要求转化为可落地方案；' +
           '适配多种签署方式，推动核心模块逐版本迭代上线。',
@@ -128,13 +123,13 @@ export const caseStudies: readonly CaseStudy[] = [
     slug: 'case-2',
     title: '手写签名系统 · 医疗场景',
     domain: '医疗签署 · AI 笔迹识别',
-    year: '2023',
+    year: '2023 — 至今',
     summary:
       '面向医院患者场景，解决知情同意书、手术同意书等医疗文书的电子签署需求。' +
       '集成 AI 笔迹识别功能，覆盖签名采集→签名验证→签名存证完整链路。',
     tags: ['医疗', 'AI 笔迹识别', '多终端'],
     cover: '/images/case2-cover.png',
-    overview: { role: '产品经理', team: '研发 + 实施 + 医疗顾问', period: '2023.06 — 至今' },
+    overview: { role: '产品经理', team: '研发 + 实施 + 医疗顾问', period: '2023.05 — 至今' },
     blocks: [
       {
         no: '01',
@@ -195,7 +190,7 @@ export const caseStudies: readonly CaseStudy[] = [
     slug: 'case-3',
     title: '业务受理平台 · 审核流转',
     domain: '实名认证 · 证书办理 · AI 预审',
-    year: '2024.10',
+    year: '2024.10 — 至今',
     summary:
       '面向内部运营人员的业务受理系统，涵盖用户实名认证、证书业务办理、存证管理等功能；' +
       '接入 AI 预审能力，自动标记异常 case 转入人工队列，人工审核工作量降低 40%。',
@@ -250,7 +245,7 @@ export const caseStudies: readonly CaseStudy[] = [
     slug: 'case-4',
     title: '智慧双录面签系统 · 金融合规',
     domain: '双录面签 · 音视频采集 · 合规存证',
-    year: '2024',
+    year: '2024 — 至今',
     summary:
       '针对公积金、金融等需要当面确认的业务场景，设计智慧双录面签系统；' +
       '同步采集音视频确保业务办理全程可追溯，满足监管合规要求。',
@@ -312,17 +307,6 @@ export const caseStudies: readonly CaseStudy[] = [
     ],
   },
 
-  /* ────────────── case-5 · 预留 ────────────── */
-  {
-    slug: 'case-5',
-    title: ph('案例五 · 待补充'),
-    domain: '待补充',
-    year: '待补充',
-    summary: ph('案例五简介 · 待补充'),
-    tags: ['待补充'],
-    overview: { role: '待补充', team: '待补充', period: '待补充' },
-    blocks: [],
-  },
 ] as const;
 
 export function getCaseBySlug(slug: string): CaseStudy | undefined {
