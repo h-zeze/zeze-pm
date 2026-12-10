@@ -1,14 +1,15 @@
 /**
  * 站点配置 —— 单一数据源
  *
- * ⚠️ 占位说明（重要）
- * 凡是标注 PLACEHOLDER 的字段都是「待用户填写」的真实信息占位，
- * 页面会以可见的占位样式渲染（而不是伪造一个看似真实的值）。
- * frontend-design skill 的 anti-slop P0 规则禁止编造姓名/邮箱/客户名/指标，
- * 所以这里宁可留空也不虚构。用户提供后直接替换本文件即可，无需改组件。
+ * 文案口径：面向招聘方与业务负责人的正式书面语。
+ * 陈述事实与结果，不使用口语化表述，不使用行业套话。
+ *
+ * ⚠️ 占位说明
+ * 标注 PLACEHOLDER 的字段是「引导展示」字段，页面以可见样式渲染，
+ * 不伪造看似真实的值；联系方式按决定不公开展示。
  */
 
-/** 标记某字段是占位 —— 组件据此渲染虚线框提示样式 */
+/** 标记某字段是占位 —— 组件据此渲染引导样式 */
 export const PLACEHOLDER = '__PLACEHOLDER__' as const;
 
 export function isPlaceholder(v: string): boolean {
@@ -26,45 +27,44 @@ export function phText(v: string): string {
 }
 
 export const site = {
-  /** Logo 文字 */
-  logo: 'ZEZE-PM',
-  logoFull: 'ZEZE-PM',
-  role: '',
+  /** 站点标识 */
+  logo: '泽泽',
+  logoFull: '泽泽 · 产品作品集',
+  role: 'B 端产品经理',
+
+  /** 迎宾语：场景首页与房间共用 */
+  greeting: '欢迎您的到来',
+  greetingSub: '愿您诸事顺遂，万事胜意',
 
   /** 对外展示名（线上统一用「泽泽」，简历用真名） */
   name: '泽泽',
 
-  title: 'B 端 SaaS 产品经理',
-  titlePlain: 'B 端 SaaS',
-  titleAccent: '产品经理',
+  title: 'B 端产品经理',
+  titlePlain: 'B 端产品',
+  titleAccent: '经理',
 
-  tagline: '4 年 B 端产品经验，主攻 SaaS 平台、合规体系与计费设计。',
+  tagline:
+    '四年 B 端产品经验，主要方向为流程自动化、业务审核中台与企业级 SaaS 平台建设。',
   intro:
-    '主导电子签署 SaaS 平台与计费体系的产品设计，参与省级数据中台建设，逐版本推进迭代，平台累计入驻企业 2000+。',
+    '主导面向内部运营的业务受理与 AI 审核中台建设，人工审核工作量下降约 40%；' +
+    '构建 SaaS 计费体系，使新行业接入由定制开发转为后台配置、当日即可上线；' +
+    '平台累计入驻企业逾 2000 家。',
 
-  domains: 'SaaS 平台 / 合规体系 / 计费设计',
+  domains: '流程自动化 / 业务审核中台 / 企业级 SaaS',
 
-  /** 联系方式 —— 全部待填 */
+  /**
+   * 联系方式 —— 不公开展示真实值。
+   * 统一用占位标记，组件渲染为引导文案，避免 mailto:/tel: 无效链接。
+   */
   contact: {
-    email: '15776451**qq.com',
-    phone: '18664****14',
-    linkedin: ph('LinkedIn 链接待填'),
+    email: ph('通过招聘渠道联系'),
+    phone: ph('通过招聘渠道联系'),
+    linkedin: ph('通过招聘渠道联系'),
+    /** 联系引导：页脚与联系面板共用 */
+    guide:
+      '出于隐私考虑，本站不公开个人联系方式。如您希望进一步了解我的工作经历，' +
+      '欢迎通过获取本作品集的招聘渠道与我联系，我会在收到后尽快回复。',
+    /** 建议渠道 */
+    channels: ['招聘平台私信', '猎头 / 内推', '面试邀约邮件'],
   },
 } as const;
-
-/**
- * 顶部导航
- *
- * sectionId 用于滚动监听（scroll spy）判断当前所处区块。
- * 首页项的 sectionId 为 null —— 表示「还没滚到任何区块」时它激活。
- */
-export const navItems = [
-  { label: '首页', href: '/', sectionId: null },
-  { label: '关于我', href: '/#about', sectionId: 'about' },
-  { label: '产品案例', href: '/#cases', sectionId: 'cases' },
-  { label: '产品能力', href: '/#skills', sectionId: 'skills' },
-  { label: '联系方式', href: '/#contact', sectionId: 'contact' },
-] as const;
-
-/** 参与滚动监听的区块 id，顺序必须与页面从上到下一致 */
-export const sectionOrder = ['about', 'cases', 'skills', 'contact'] as const;

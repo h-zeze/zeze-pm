@@ -2,32 +2,30 @@
 
 import { useEffect, useLayoutEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Search, Lightbulb, BarChart3, Monitor } from 'lucide-react';
-import { isPlaceholder, phText } from '@/data/site';
+import { ArrowLeft, Search, Lightbulb, BarChart3, Monitor, X } from 'lucide-react';
 import type { CaseStudy } from '@/data/cases';
-import { CountUp } from '@/components/ui/CountUp';
+import '@/components/normal/normal.css';
 
 /**
- * 案例详情页 —— 大厂式「结论先行 + 配图位 + 产品查看 tab」
+ * 案例详情页 —— 与普通模式 tab 界面同一套纸质语汇
+ *
+ * 结构：概览（结论先行）→ 分块正文 → 产品截图。
+ * 左侧目录 + 右侧长文在 lg 以上；移动端用顶部编号跳转条。
  */
-
 export function CaseDetail({ data }: { data: CaseStudy }) {
   const hasProductView = data.productView && data.productView.length > 0;
   const blockIds = data.blocks.map((b) => `block-${b.no}`);
-  const productId = hasProductView ? ['product-view'] : [];
-  const ids = ['summary', ...blockIds, ...productId];
+  const ids = ['summary', ...blockIds, ...(hasProductView ? ['product-view'] : [])];
   const active = useCaseSpy(ids);
   const [previewIdx, setPreviewIdx] = useState<number | null>(null);
 
   useLayoutEffect(() => {
-    // 禁用浏览器滚动恢复 + 同步滚到顶部，确保每次进页面都在顶部概览
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';
     }
     window.scrollTo(0, 0);
   }, []);
 
-  /* lightbox 键盘支持：Esc 关闭，左右箭头切换 */
   useEffect(() => {
     if (previewIdx === null || !hasProductView) return;
     const pv = data.productView!;
@@ -43,202 +41,251 @@ export function CaseDetail({ data }: { data: CaseStudy }) {
   const go = (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
-    const y = el.getBoundingClientRect().top + window.scrollY - 24;
+    const y = el.getBoundingClientRect().top + window.scrollY - 68;
     window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
   };
 
   return (
-    <article className="shell max-w-shell pb-16 pt-12 lg:pb-16">
-      {/* 移动端返回按钮 */}
-      <Link
-        href="/#cases"
-        className="mb-6 inline-flex min-h-[44px] items-center gap-2 rounded-sm text-sm font-medium text-muted no-underline transition-colors hover:text-fg lg:hidden"
-      >
-        <ArrowLeft className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
-        返回案例列表
-      </Link>
-      <nav className="case-tabbar" aria-label="案例章节">
-        <button onClick={() => go('summary')} className={active === 'summary' ? 'on' : ''} aria-label="概览">00</button>
-        {data.blocks.map((b) => (
-          <button key={b.no} onClick={() => go(`block-${b.no}`)} className={active === `block-${b.no}` ? 'on' : ''} aria-label={b.title}>
-            {b.no}
-          </button>
-        ))}
-        {hasProductView && (
-          <button onClick={() => go('product-view')} className={active === 'product-view' ? 'on' : ''} aria-label="产品查看">
-            <Monitor className="h-3.5 w-3.5" />
-          </button>
-        )}
-      </nav>
+    <div className="nm-scope" style={{ background: 'var(--nm-bg)', minHeight: '100dvh' }}>
+      {/* 顶栏：返回 + 编号跳转 */}
+      <div className="cv-topbar">
+        <Link
+          href="/normal#cases"
+          prefetch={false}
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 7,
+            height: 33,
+            padding: '0 13px',
+            borderRadius: 999,
+            border: '1px solid var(--nm-line)',
+            background: 'var(--nm-paper)',
+            color: 'var(--nm-ink-2)',
+            fontSize: 12.5,
+            fontWeight: 600,
+            textDecoration: 'none',
+            whiteSpace: 'nowrap',
+          }}
+        >
+          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+          返回案例
+        </Link>
 
-      <div className="lg:grid lg:grid-cols-[220px_1fr] lg:gap-14 lg:items-start">
-        {/* 左侧目录 */}
-        <aside className="case-aside hidden lg:block">
-          <Link
-            href="/#cases"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-sm text-sm font-medium text-muted no-underline transition-colors hover:text-fg"
-          >
-            <ArrowLeft className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
-            返回案例列表
-          </Link>
-          <ol className="mt-6 space-y-0.5 border-l border-line-soft pl-0">
-            <li>
-              <a
-                href="#summary"
-                onClick={(e) => { e.preventDefault(); go('summary'); }}
-                className={`flex items-center gap-2.5 rounded-md border-l-2 px-3 py-2 text-[13.5px] transition-colors ${active === 'summary' ? 'border-accent bg-accent-soft font-semibold text-fg' : 'border-transparent text-muted hover:bg-surface hover:text-fg'}`}
-              >
-                <span className="font-mono text-[11px] text-meta">00</span> 概览
-              </a>
-            </li>
-            {data.blocks.map((b) => (
-              <li key={b.no}>
-                <a
-                  href={`#block-${b.no}`}
-                  onClick={(e) => { e.preventDefault(); go(`block-${b.no}`); }}
-                  className={`flex items-center gap-2.5 rounded-md border-l-2 px-3 py-2 text-[13.5px] transition-colors ${active === `block-${b.no}` ? 'border-accent bg-accent-soft font-semibold text-fg' : 'border-transparent text-muted hover:bg-surface hover:text-fg'}`}
-                >
-                  <span className="font-mono text-[11px] text-meta">{b.no}</span> {b.title}
-                </a>
-              </li>
-            ))}
-            {hasProductView && (
-              <li>
-                <a
-                  href="#product-view"
-                  onClick={(e) => { e.preventDefault(); go('product-view'); }}
-                  className={`flex items-center gap-2.5 rounded-md border-l-2 px-3 py-2 text-[13.5px] transition-colors ${active === 'product-view' ? 'border-accent bg-accent-soft font-semibold text-fg' : 'border-transparent text-muted hover:bg-surface hover:text-fg'}`}
-                >
-                  <Monitor className="h-3.5 w-3.5 text-meta" /> 产品查看
-                </a>
-              </li>
-            )}
-          </ol>
-        </aside>
-
-        {/* 右侧主内容 */}
-        <div className="min-w-0">
-          {/* Hero 概览 */}
-          <header id="summary" className="scroll-mt-24">
-            <span className="font-mono text-[11px] uppercase tracking-capsx text-meta">{data.domain} · {isPlaceholder(data.year) ? '年份待填' : data.year}</span>
-            <h1 className="mt-3 font-display text-[clamp(28px,4vw,40px)] font-bold leading-tight tracking-display text-fg">
-              {isPlaceholder(data.title) ? (
-                <span className="rounded-sm border border-dashed border-line bg-surface-2 px-2 py-0.5 font-mono text-[16px] font-medium uppercase tracking-capsx text-meta">{phText(data.title)}</span>
-              ) : data.title}
-            </h1>
-            <p className="mt-4 max-w-[60ch] text-[17px] font-medium leading-relaxed text-fg-2">{data.summary}</p>
-            <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 border-t border-line-soft pt-5">
-              <Meta label="我的角色" value={data.overview.role} />
-              <Meta label="协作团队" value={data.overview.team} />
-              <Meta label="项目周期" value={data.overview.period} />
-            </div>
-          </header>
-
-          {/* 主体区块 */}
-          {data.blocks.map((b) => {
-            const Icon = b.no === '01' ? Search : b.no === '02' ? Lightbulb : BarChart3;
-            return (
-              <section key={b.no} id={`block-${b.no}`} className="mt-12 scroll-mt-24 border-t border-line-soft pt-9">
-                <div className="flex items-center gap-2.5">
-                  <span className="h-5 w-1 rounded-full bg-accent" aria-hidden="true" />
-                  <span className="font-mono text-[11px] font-semibold text-accent">{b.no}</span>
-                  <h2 className="font-display text-[20px] font-bold tracking-tightish text-fg">{b.title}</h2>
-                  <Icon className="ml-1 h-4 w-4 text-accent" strokeWidth={1.8} aria-hidden="true" />
-                </div>
-                <p className="mt-4 text-[16.5px] font-semibold leading-relaxed text-fg">{b.claim}</p>
-                <p className="mt-2 max-w-[64ch] text-[14.5px] leading-relaxed text-muted">{b.detail}</p>
-                <Figure figure={b.figure} />
-              </section>
-            );
-          })}
-
-          {/* 产品查看 tab */}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 4,
+            marginLeft: 'auto',
+            overflowX: 'auto',
+            scrollbarWidth: 'none',
+          }}
+        >
+          <TabNo on={active === 'summary'} onClick={() => go('summary')} label="00" title="概览" />
+          {data.blocks.map((b) => (
+            <TabNo
+              key={b.no}
+              on={active === `block-${b.no}`}
+              onClick={() => go(`block-${b.no}`)}
+              label={b.no}
+              title={b.title}
+            />
+          ))}
           {hasProductView && (
-            <section id="product-view" className="mt-12 scroll-mt-24 border-t border-line-soft pt-9">
-              <div className="flex items-center gap-2.5">
-                <span className="h-5 w-1 rounded-full bg-accent" aria-hidden="true" />
-                <Monitor className="h-4 w-4 text-accent" strokeWidth={1.8} aria-hidden="true" />
-                <h2 className="font-display text-[20px] font-bold tracking-tightish text-fg">产品查看</h2>
-              </div>
-              <p className="mt-3 text-[14.5px] leading-relaxed text-muted">点击图片可查看大图，左右滑动查看更多终端</p>
+            <TabNo on={active === 'product-view'} onClick={() => go('product-view')} icon label="产品查看" title="产品查看" />
+          )}
+        </div>
+      </div>
 
-              {/* 横向滚动画廊 */}
-              <div className="mt-6 -mx-4 px-4 lg:-mx-0 lg:px-0 overflow-x-auto overflow-y-hidden pb-3 overscroll-x-contain">
-                <div className="flex gap-4 lg:gap-5" style={{ minWidth: 'min-content' }}>
+      <div style={{ maxWidth: 1120, margin: '0 auto', padding: '32px 24px 80px' }}>
+        <div className="lg:grid lg:grid-cols-[196px_minmax(0,1fr)] lg:gap-14 lg:items-start">
+          {/* 左侧目录 */}
+          <aside className="hidden lg:block" style={{ position: 'sticky', top: 76, alignSelf: 'start' }}>
+            <span className="nm-mono">章节</span>
+            <ol style={{ listStyle: 'none', margin: '12px 0 0', padding: 0, borderLeft: '1px solid var(--nm-line)' }}>
+              <AsideItem on={active === 'summary'} onClick={() => go('summary')} no="00" label="概览" />
+              {data.blocks.map((b) => (
+                <AsideItem
+                  key={b.no}
+                  on={active === `block-${b.no}`}
+                  onClick={() => go(`block-${b.no}`)}
+                  no={b.no}
+                  label={b.title}
+                />
+              ))}
+              {hasProductView && (
+                <AsideItem on={active === 'product-view'} onClick={() => go('product-view')} no="05" label="产品查看" icon />
+              )}
+            </ol>
+          </aside>
+
+          <div style={{ minWidth: 0 }}>
+            {/* 概览 */}
+            <header id="summary" style={{ scrollMarginTop: 76 }}>
+              <span className="nm-eyebrow">{data.domain}</span>
+              <h1 className="nm-h1" style={{ fontSize: 'clamp(27px, 4vw, 42px)' }}>{data.title}</h1>
+              <p className="nm-lead" style={{ marginTop: 16, fontWeight: 500, color: 'var(--nm-ink-2)' }}>
+                {data.summary}
+              </p>
+
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  gap: '14px 40px',
+                  marginTop: 26,
+                  paddingTop: 20,
+                  borderTop: '1px solid var(--nm-line-soft)',
+                }}
+              >
+                <Meta label="我的角色" value={data.overview.role} />
+                <Meta label="协作团队" value={data.overview.team} />
+                <Meta label="项目周期" value={data.overview.period} />
+              </div>
+
+              <div className="nm-chips" style={{ marginTop: 20 }}>
+                {data.tags.map((t) => (
+                  <span key={t} className="nm-chip nm-chip-gold">{t}</span>
+                ))}
+              </div>
+            </header>
+
+            {/* 分块正文 */}
+            {data.blocks.map((b) => {
+              const Icon = b.no === '01' ? Search : b.no === '02' ? Lightbulb : BarChart3;
+              return (
+                <section key={b.no} id={`block-${b.no}`} className="cv-section" style={{ scrollMarginTop: 76 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <span
+                      style={{
+                        width: 3,
+                        height: 18,
+                        borderRadius: 999,
+                        background: 'var(--nm-gold)',
+                        flex: 'none',
+                      }}
+                      aria-hidden="true"
+                    />
+                    <span className="nm-mono" style={{ color: 'var(--nm-gold)' }}>{b.no}</span>
+                    <h2 className="nm-h3" style={{ fontSize: 19 }}>{b.title}</h2>
+                    <Icon className="h-4 w-4" strokeWidth={1.8} style={{ color: 'var(--nm-gold)' }} aria-hidden="true" />
+                  </div>
+
+                  <p
+                    style={{
+                      margin: '16px 0 0',
+                      fontSize: 16,
+                      fontWeight: 600,
+                      lineHeight: 1.68,
+                      color: 'var(--nm-ink)',
+                    }}
+                  >
+                    {b.claim}
+                  </p>
+                  <p className="nm-body" style={{ margin: '9px 0 0', maxWidth: '64ch' }}>{b.detail}</p>
+
+                  <Figure figure={b.figure} />
+                </section>
+              );
+            })}
+
+            {/* 产品查看 */}
+            {hasProductView && (
+              <section id="product-view" className="cv-section" style={{ scrollMarginTop: 76 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <span style={{ width: 3, height: 18, borderRadius: 999, background: 'var(--nm-gold)', flex: 'none' }} aria-hidden="true" />
+                  <Monitor className="h-4 w-4" strokeWidth={1.8} style={{ color: 'var(--nm-gold)' }} aria-hidden="true" />
+                  <h2 className="nm-h3" style={{ fontSize: 19 }}>产品查看</h2>
+                </div>
+                <p className="nm-body" style={{ margin: '12px 0 0' }}>
+                  点击任一截图查看大图，左右方向键切换。
+                </p>
+
+                <div className="cv-gallery">
                   {data.productView!.map((s, i) => (
-                    <div
-                      key={s.title}
-                      className="group relative flex-none w-[200px] sm:w-[230px] lg:w-[260px] cursor-pointer"
-                      onClick={() => setPreviewIdx(i)}
+                    <div key={s.title} className="cv-shot" onClick={() => setPreviewIdx(i)} role="button" tabIndex={0}
+                      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setPreviewIdx(i); } }}
                     >
-                      {/* 统一外框：圆角边框 + 微阴影 */}
-                      <div className="relative overflow-hidden rounded-2xl border border-line bg-white shadow-e1 transition-all duration-200 group-hover:shadow-e2 group-hover:-translate-y-1">
-                        {/* 图片区：响应式高度，object-contain 完整展示 */}
-                        <div className="relative h-[260px] sm:h-[290px] lg:h-[320px] overflow-hidden bg-[#f8f8fb]">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={s.img}
-                            alt={s.title}
-                            className="h-full w-full object-contain object-center transition-transform duration-300 group-hover:scale-[1.02]"
-                          />
-                          {/* hover 浮层 */}
-                          <div className="absolute inset-0 flex items-center justify-center bg-fg/0 transition-colors duration-200 group-hover:bg-fg/08">
-                            <span className="flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-2 text-[12px] font-medium text-fg shadow-e2 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                              <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
-                              查看大图
-                            </span>
-                          </div>
-                        </div>
-                        {/* 标题区 */}
-                        <div className="border-t border-line-soft px-4 py-3">
-                          <h3 className="font-display text-[14px] font-semibold text-fg leading-snug">{s.title}</h3>
-                          <p className="mt-1 text-[12px] leading-relaxed text-muted line-clamp-2">{s.desc}</p>
-                        </div>
+                      <div className="cv-shot-img">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={s.img} alt={s.title} />
+                      </div>
+                      <div className="cv-shot-cap">
+                        <h3>{s.title}</h3>
+                        <p>{s.desc}</p>
                       </div>
                     </div>
                   ))}
                 </div>
-              </div>
-            </section>
-          )}
-
-          {/* 全屏大图预览 */}
-          {previewIdx !== null && hasProductView && (
-            <div
-              className="fixed inset-0 z-[100] flex items-center justify-center bg-fg/70 backdrop-blur-sm"
-              onClick={() => setPreviewIdx(null)}
-            >
-              <div
-                className="relative max-h-[92vh] max-w-[92vw] overflow-hidden rounded-2xl bg-white shadow-e3"
-                onClick={(e) => e.stopPropagation()}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={data.productView![previewIdx].img}
-                  alt={data.productView![previewIdx].title}
-                  className="max-h-[88vh] w-auto max-w-full object-contain"
-                />
-                <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-fg/90 via-fg/50 to-transparent p-6">
-                  <h3 className="font-display text-[16px] font-semibold text-white">
-                    {data.productView![previewIdx].title}
-                  </h3>
-                  <p className="mt-1 text-[13px] text-white/80">
-                    {data.productView![previewIdx].desc}
-                  </p>
-                </div>
-                <button
-                  onClick={() => setPreviewIdx(null)}
-                  className="absolute top-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-fg shadow-e1 transition-colors hover:bg-white"
-                  aria-label="关闭预览"
-                >
-                  <span className="text-lg leading-none">&times;</span>
-                </button>
-              </div>
-            </div>
-          )}
+              </section>
+            )}
+          </div>
         </div>
       </div>
-    </article>
+
+      {/* 大图预览 */}
+      {previewIdx !== null && hasProductView && (
+        <div
+          onClick={() => setPreviewIdx(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 100,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            background: 'color-mix(in srgb, var(--nm-ink) 78%, transparent)',
+            backdropFilter: 'blur(6px)',
+            padding: 24,
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              position: 'relative',
+              maxWidth: '92vw',
+              maxHeight: '90vh',
+              overflow: 'hidden',
+              borderRadius: 16,
+              background: 'var(--nm-paper)',
+              boxShadow: 'var(--nm-shadow-lg)',
+            }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={data.productView![previewIdx].img}
+              alt={data.productView![previewIdx].title}
+              style={{ maxHeight: '84vh', width: 'auto', maxWidth: '100%', objectFit: 'contain', display: 'block' }}
+            />
+            <div style={{ padding: '13px 18px', borderTop: '1px solid var(--nm-line-soft)' }}>
+              <h3 className="nm-h3" style={{ fontSize: 15 }}>{data.productView![previewIdx].title}</h3>
+              <p className="nm-body" style={{ margin: '4px 0 0', fontSize: 12.8 }}>{data.productView![previewIdx].desc}</p>
+            </div>
+            <button
+              onClick={() => setPreviewIdx(null)}
+              aria-label="关闭预览"
+              style={{
+                position: 'absolute',
+                top: 10,
+                right: 10,
+                display: 'grid',
+                placeItems: 'center',
+                width: 34,
+                height: 34,
+                borderRadius: 999,
+                border: '1px solid var(--nm-line)',
+                background: 'var(--nm-surface-2)',
+                color: 'var(--nm-ink)',
+                cursor: 'pointer',
+              }}
+            >
+              <X className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -247,36 +294,128 @@ export function CaseDetail({ data }: { data: CaseStudy }) {
 function Meta({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <div className="text-[11px] text-meta">{label}</div>
-      <div className="mt-1 text-[14px] font-medium text-fg">{value}</div>
+      <div className="nm-mono" style={{ fontSize: 9.5 }}>{label}</div>
+      <div style={{ marginTop: 5, fontSize: 13.5, fontWeight: 600, color: 'var(--nm-ink)' }}>{value}</div>
     </div>
+  );
+}
+
+function TabNo({
+  on,
+  onClick,
+  label,
+  title,
+  icon,
+}: {
+  on: boolean;
+  onClick: () => void;
+  label: string;
+  title: string;
+  icon?: boolean;
+}) {
+  return (
+    <button
+      onClick={onClick}
+      aria-label={title}
+      aria-current={on ? 'true' : undefined}
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: 5,
+        height: 28,
+        padding: icon ? '0 10px' : '0',
+        minWidth: icon ? undefined : 28,
+        justifyContent: 'center',
+        border: 0,
+        borderRadius: 7,
+        background: on ? 'var(--nm-solid)' : 'transparent',
+        color: on ? 'var(--nm-on-solid)' : 'var(--nm-meta)',
+        fontFamily: 'var(--font-display)',
+        fontSize: 10.5,
+        fontWeight: 700,
+        letterSpacing: '0.06em',
+        cursor: 'pointer',
+        whiteSpace: 'nowrap',
+        transition: 'background-color 160ms ease, color 160ms ease',
+      }}
+    >
+      {label}
+    </button>
+  );
+}
+
+function AsideItem({
+  on,
+  onClick,
+  no,
+  label,
+  icon,
+}: {
+  on: boolean;
+  onClick: () => void;
+  no: string;
+  label: string;
+  icon?: boolean;
+}) {
+  return (
+    <li>
+      <button
+        onClick={onClick}
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 8,
+          width: '100%',
+          textAlign: 'left',
+          padding: '8px 11px',
+          marginLeft: -1,
+          border: 0,
+          borderLeft: `2px solid ${on ? 'var(--nm-gold)' : 'transparent'}`,
+          background: on ? 'var(--nm-gold-soft)' : 'transparent',
+          color: on ? 'var(--nm-ink)' : 'var(--nm-muted)',
+          fontFamily: 'inherit',
+          fontSize: 13,
+          fontWeight: on ? 700 : 500,
+          cursor: 'pointer',
+          transition: 'background-color 160ms ease, color 160ms ease, border-color 160ms ease',
+        }}
+      >
+        <span className="nm-mono" style={{ fontSize: 9.5, opacity: 0.8 }}>{no}</span>
+        <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+          {label}
+        </span>
+        {icon && <Monitor className="h-3 w-3" strokeWidth={2} style={{ flex: 'none', opacity: 0.6 }} aria-hidden="true" />}
+      </button>
+    </li>
   );
 }
 
 function Figure({ figure }: { figure: { title: string; desc: string; img?: string } }) {
   if (figure.img) {
     return (
-      <figure className="mt-5 overflow-hidden rounded-xl border border-line bg-white">
+      <figure className="cv-figure">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={figure.img} alt={figure.title} className="w-full object-contain" style={{ maxHeight: '720px' }} />
-        <figcaption className="border-t border-line-soft px-4 py-2.5 text-[12.5px] text-muted">{figure.title}</figcaption>
+        <img src={figure.img} alt={figure.title} style={{ maxHeight: 720 }} />
+        <figcaption>{figure.title}</figcaption>
       </figure>
     );
   }
   return (
-    <figure className="mt-5 flex aspect-[16/9] sm:aspect-[16/7] flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-line bg-surface-2 px-4 sm:px-6 text-center">
-      <figcaption className="font-mono text-[12px] font-semibold tracking-capsx text-accent">{figure.title}</figcaption>
-      <p className="max-w-[46ch] text-[13px] text-muted">{figure.desc}</p>
+    <figure className="cv-figure cv-figure-empty">
+      <figcaption>
+        <span className="nm-mono" style={{ color: 'var(--nm-gold)' }}>{figure.title}</span>
+        <p className="nm-body" style={{ margin: '8px 0 0', fontSize: 13 }}>{figure.desc}</p>
+      </figcaption>
     </figure>
   );
 }
 
-/** 侧边目录滚动高亮 */
+/** 目录滚动高亮 */
 function useCaseSpy(ids: string[]) {
   const [active, setActive] = useState(ids[0]);
   useEffect(() => {
     const onScroll = () => {
-      const line = window.innerHeight * 0.35;
+      const line = window.innerHeight * 0.32;
       let current = ids[0];
       for (let i = ids.length - 1; i >= 0; i--) {
         const el = document.getElementById(ids[i]);

@@ -1,98 +1,77 @@
 import { Mail, Linkedin, Phone } from 'lucide-react';
-import { site, isPlaceholder } from '@/data/site';
-import { Placeholder } from '@/components/ui/Placeholder';
+import { site } from '@/data/site';
+import '@/components/normal/normal.css';
 
 /**
- * 页脚 —— 联系方式区
- * 两条渠道：邮箱 / LinkedIn
- * 未提供的一律渲染为可见占位，不编造假地址。
+ * 页脚 —— 仅案例详情页使用（普通模式自带的联系面板已覆盖这一职责）
+ *
+ * 按用户决定：不公开真实联系方式，统一渲染为引导文案，不生成 mailto:/tel: 死链。
  */
 
-type Channel = {
-  icon: typeof Mail;
-  label: string;
-  value: string;
-  href: (v: string) => string;
-};
-
-const channels: Channel[] = [
-  { icon: Mail, label: 'Email', value: site.contact.email, href: (v) => `mailto:${v}` },
-  { icon: Phone, label: 'Phone', value: (site.contact as Record<string, string>).phone || '', href: (v) => `tel:${v}` },
-  { icon: Linkedin, label: 'LinkedIn', value: site.contact.linkedin, href: (v) => v },
-];
+const channels = [
+  { icon: Mail, label: '邮箱渠道', value: '通过获取本作品集的招聘渠道联系' },
+  { icon: Phone, label: '电话渠道', value: '面试邀约后另行提供' },
+  { icon: Linkedin, label: '职业社交', value: '可通过内推 / 猎头对接' },
+] as const;
 
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer id="contact" className="border-t border-line-soft bg-surface">
-      <div className="shell py-16">
-        <div className="mb-7 flex items-center gap-3.5">
-          <span className="strip-label">Get in touch</span>
-          <div className="h-px flex-1 bg-line-soft" />
+    <footer className="nm-scope" style={{ borderTop: '1px solid var(--nm-line-soft)', background: 'var(--nm-bg-2)' }}>
+      <div style={{ maxWidth: 1120, margin: '0 auto', padding: '52px 24px 40px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 26 }}>
+          <span className="nm-mono">GET IN TOUCH</span>
+          <div style={{ flex: 1, height: 1, background: 'var(--nm-line-soft)' }} />
         </div>
 
-        <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12">
           <div>
-            <h2 className="font-display text-[26px] font-bold tracking-display text-fg">
-              期待与您的进一步探讨
-            </h2>
-            <p className="mt-3 max-w-md text-[15px] leading-relaxed text-muted">
-              如果您对我的经历感兴趣，欢迎通过您获取到本网站的渠道与我联系。
-            </p>
+            <h2 className="nm-h2" style={{ marginTop: 0 }}>联系方式与沟通渠道</h2>
+            <p className="nm-lead" style={{ marginTop: 14, fontSize: 14.5 }}>{site.contact.guide}</p>
+            <div className="nm-chips" style={{ marginTop: 20 }}>
+              {site.contact.channels.map((c) => (
+                <span key={c} className="nm-chip nm-chip-gold">{c}</span>
+              ))}
+            </div>
           </div>
 
-          <ul className="grid gap-3 sm:grid-cols-1">
+          <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 10 }}>
             {channels.map((c) => {
-              const unset = isPlaceholder(c.value);
               const Icon = c.icon;
-
-              const inner = (
-                <>
-                  <span className="grid h-9 w-9 flex-none place-items-center rounded-md bg-surface-2 text-fg-2">
-                    <Icon className="h-[17px] w-[17px]" strokeWidth={1.7} aria-hidden="true" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block font-mono text-[10px] uppercase tracking-capsx text-meta">
-                      {c.label}
-                    </span>
-                    <span className="mt-0.5 block truncate text-sm font-semibold text-fg">
-                      {unset ? <Placeholder value={c.value} /> : c.value}
-                    </span>
-                  </span>
-                </>
-              );
-
               return (
-                <li key={c.label}>
-                  {unset ? (
-                    <div className="card card-lift flex items-center gap-3 px-4 py-3 opacity-80">
-                      {inner}
-                    </div>
-                  ) : (
-                    <a
-                      href={c.href(c.value)}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="card card-lift flex items-center gap-3 px-4 py-3 no-underline"
-                    >
-                      {inner}
-                    </a>
-                  )}
+                <li key={c.label} className="nm-card" style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '13px 15px' }}>
+                  <span className="nm-contact-ico" style={{ flex: 'none', width: 30, height: 30 }}>
+                    <Icon className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+                  </span>
+                  <span style={{ minWidth: 0 }}>
+                    <span className="nm-mono" style={{ display: 'block', fontSize: 9.5 }}>{c.label}</span>
+                    <span style={{ display: 'block', marginTop: 3, fontSize: 13, fontWeight: 600, color: 'var(--nm-ink)' }}>
+                      {c.value}
+                    </span>
+                  </span>
                 </li>
               );
             })}
           </ul>
         </div>
 
-        <div className="mt-14 flex flex-wrap items-center gap-3 border-t border-line-soft pt-6">
-          <span className="font-display text-[15px] font-bold tracking-tightish text-fg">
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            gap: 10,
+            marginTop: 40,
+            paddingTop: 20,
+            borderTop: '1px solid var(--nm-line-soft)',
+          }}
+        >
+          <span style={{ fontFamily: 'var(--font-display)', fontSize: 14, fontWeight: 700, color: 'var(--nm-ink)' }}>
             {site.logoFull}
           </span>
-          <span className="font-mono text-[11px] uppercase tracking-capsx text-meta">
-            {site.role}
-          </span>
-          <span className="ml-auto text-[12.5px] text-meta">© {year}</span>
+          <span className="nm-mono" style={{ fontSize: 9.5 }}>{site.role}</span>
+          <span style={{ marginLeft: 'auto', fontSize: 12, color: 'var(--nm-meta)' }}>© {year}</span>
         </div>
       </div>
     </footer>

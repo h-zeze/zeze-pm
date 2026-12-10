@@ -1,24 +1,12 @@
-import { Hero } from '@/components/sections/Hero';
-import { Capabilities } from '@/components/sections/Capabilities';
-import { Cases } from '@/components/sections/Cases';
-import { About } from '@/components/sections/About';
-import { Methodology } from '@/components/sections/Methodology';
+import { RoomExperience } from '@/components/sections/RoomExperience';
 
 /**
- * 首页
+ * 首页 = 纯 3D 房间工作台
  *
- * 区块顺序必须与 site.ts 的 navItems / sectionOrder 一致（scrollspy 高亮才不跳）：
- *   首页(Hero) → 关于我(About) → 产品案例(Cases) → 产品能力(Capabilities) → 产品方法论(Methodology)
- *   联系方式由 Footer 承担（id=contact，避免重复锚点）
+ * 只有一个全屏房间，没有其它内容区块：移动鼠标环顾，点击房间里
+ * 的物件（电脑/书架/荣誉墙/相框/联系卡）查看对应经历面板。
+ * 右上角「切换普通模式」进入 /normal 的完整作品集页面。
  */
 export default function HomePage() {
-  return (
-    <>
-      <Hero />
-      <About />
-      <Cases />
-      <Capabilities />
-      <Methodology />
-    </>
-  );
+  return <RoomExperience />;
 }
